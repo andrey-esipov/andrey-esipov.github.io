@@ -1,9 +1,9 @@
 {
-  "name": "Morning Run",
-  "type": "Run",
-  "distance_m": 5183,
-  "moving_time_s": 1588,
-  "total_elevation_gain_m": 48,
-  "start_date_local": "2026-07-27T08:10:45Z",
-  "summary_polyline": "wdezElcspO\\MpCg@`@OTOZ]Tg@Lg@Fg@Ba@HG~CRlAJ|AFh@LXRFHVLxAdBhAvBDR?DIJc@V_A^K`@u@L{@VU@SDg@Vg@f@OZMHGJCJQvBOjDJLpATbAZhALbBLFBh@Fz@BHBJJ`@JRCNG^_@~ByFx@}A`AcBRi@DSBaAImASmACe@_@}@S]AMBIZ[f@}@r@_AXYx@i@r@Wh@Gr@SrAq@lAgANSp@iAZ_@NKLA\\Kn@En@Hz@BFDCEFmAH_ADUPU`Am@h@c@PCj@@t@FLLHVl@lAFj@Bh@@jAEv@FdA?h@E^Mj@Q~BUvBItAClAKTkBK_@GiAGc@G]SQ[Qc@Gc@RcCDyAFc@Pu@CgBJmBEEk@YcAMk@BQDq@\\]ZK@KLWf@c@p@y@x@ULqAd@eBb@aAd@o@p@KFkDzDSHED}@^YPYRwAvAE?EAGK]u@Uk@Wc@m@m@e@m@}@m@e@?WFq@C_@GS?{@IiBKq@IODQrASr@Y`@QPi@Xi@Nk@Ho@Pe@H"
+  "name": "Morning Ride",
+  "type": "Ride",
+  "distance_m": 26264,
+  "moving_time_s": 3342,
+  "total_elevation_gain_m": 253,
+  "start_date_local": "2026-07-28T07:31:35Z",
+  "summary_polyline": "{}dzEp`spOX[Rc@Ng@Lw@FQNQXAlANvE\\|@TbAp@|AjB|@rBNHRCRMfBcB~As@n@a@l@q@|AyBj@e@|@g@fCs@jAk@~@y@tAsBl@a@p@Q`A?r@HFDBRy@pN?h@DZRh@`@`@XLtBXvV|B`G^XFPPJBd@KJ@hH~@xNxAtC^nE|@rEd@jEZpO~ArKlBbK~Af@Bb@KX_@Je@f@qITyCTy@tAuCZoApDcV|CgRXgAPa@rBwCZw@H{@z@kPp@kITiEJi@HSJMNG|AENGJKRc@VcEXeGLeAPc@f@i@`@OhBKNIP[Lg@Fi@d@_MDQBArNh@`BJhBTZERUN{@b@qFtAmNr@oQ\\}K`@{IJSJA|@DrAKfGh@lG^\\Mh@Dh@C^c@PiAd@mNLgBLy@Rs@b@aApCwD^o@\\cARqAReEBqBEiAO_AQ{@a@uAIg@EiADm@FKZAdUfBpKh@dPnAhFv@lIv@tQr@fDR`n@vEl@FHHqAfYS~FKxAKpC_@pGQbBAj@@nBTbFb@rORzBR`BfBrIfAzDzE~N`@|@RXpAfAj@p@Xv@B|@Gj@K^e@t@wC~CuErEkLpMcCtA}EtBc@\\[f@Sh@[rA[vCO`CKnGN|BAl@Hl@Bz@H|@CPEHO?}@o@o@U[Cc@@gA^oCjBq@TYBmC]qIu@_Ge@mEe@yAa@oAo@cDuC{Ay@oAYqKgA{Do@yAe@_@Y_@I_DqAqDcAo@]gD{B{GcEYIcBXWAi@[_BkC_B{CuA{D{GqSo@sAs@{@{@]kDo@kGsAs@YkAq@cAu@k@w@Um@w@yCU_@_@UaAOmBM_GMyFWUHKX]`LSxAOXUNYFmABc@Ne@f@[p@Gl@]~JMjBOXULuAD_@HYVO^Gf@_@xFW~CsAlUMb@U\\kBlCWp@Uz@iDzSeDpT_@vAeAzB_@hAShBm@xJQr@YT[Di@G{PwCqFw@_O{AuHq@gBUcDs@uB[oO}AgH}@s@OKSIGMBSPG?mAMuDSmXiCsASa@S[]MYIm@@q@PyD`@gHA[KG{@GaA@aAZi@f@oAfBm@j@eBbAoBf@eAj@eA~@cB|BiAx@sAn@m@d@uApAK@SIm@wA_@o@gAqAoAcA_AOeHi@K@QNi@rBQ\\[^y@`@wBd@"
 }
