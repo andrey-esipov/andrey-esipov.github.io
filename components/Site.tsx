@@ -39,17 +39,23 @@ type TileDef = {
  *   Row 1: Bio       Bio        Work      Rallo
  *   Row 2: Droplet   Strava     Work      Rallo
  *   Row 3: Droplet   Now        Education Location
- *   Row 4: HotTakes  Coffee     Newsletter Theme
+ *   Row 4: HotTakes  Newsletter Coffee    Theme
  *
  * Bio is a wide 2×1 lead card; Work / Rallo / Droplet are three matching 1×2
  * project pillars. Everything else is a 1×1. The image-driven tiles carry a
  * mobile/tablet min-height so they don't collapse before the large-screen row
  * spans kick in. Tiles can be dragged to swap (drag handle, top-right on hover).
+ *
+ * The base grid is two columns so the most compact tiles (espresso, theme) can
+ * sit side by side on a phone instead of each eating a full screen. Everything
+ * substantial spans both mobile columns.
  */
-const PILLAR = 'md:col-span-3 lg:col-span-1 lg:row-span-2 min-h-[420px] lg:min-h-0'
-const VISUAL = 'md:col-span-3 lg:col-span-1 lg:row-span-1 min-h-[210px] lg:min-h-0'
-const SMALL = 'md:col-span-3 lg:col-span-1 lg:row-span-1'
-const WIDE = 'md:col-span-6 lg:col-span-2 lg:row-span-1'
+const PILLAR = 'col-span-2 md:col-span-3 lg:col-span-1 lg:row-span-2 min-h-[420px] lg:min-h-0'
+const VISUAL = 'col-span-2 md:col-span-3 lg:col-span-1 lg:row-span-1 min-h-[210px] lg:min-h-0'
+const SMALL = 'col-span-2 md:col-span-3 lg:col-span-1 lg:row-span-1'
+/** Compact enough to pair two-up on a phone. */
+const TINY = 'col-span-1 md:col-span-3 lg:col-span-1 lg:row-span-1'
+const WIDE = 'col-span-2 md:col-span-6 lg:col-span-2 lg:row-span-1'
 
 const TILES: ReadonlyArray<TileDef> = [
   { id: 'bio',       category: 'bio',      span: WIDE, Component: BioCard },
@@ -61,9 +67,9 @@ const TILES: ReadonlyArray<TileDef> = [
   { id: 'education', category: 'about',    span: SMALL,  Component: EducationCard },
   { id: 'location',  category: 'activity', span: VISUAL, Component: LocationCard },
   { id: 'hottakes',  category: 'about',    span: SMALL,  Component: HotTakesCard },
-  { id: 'coffee',    category: 'about',    span: SMALL,  Component: CoffeeCard },
   { id: 'newsletter',category: 'projects', span: SMALL,  Component: NewsletterCard },
-  { id: 'theme',     category: 'meta',     span: SMALL,  Component: ThemeCard },
+  { id: 'coffee',    category: 'about',    span: TINY,   Component: CoffeeCard },
+  { id: 'theme',     category: 'meta',     span: TINY,   Component: ThemeCard },
 ]
 
 const TILES_BY_ID: Record<string, TileDef> = Object.fromEntries(TILES.map((t) => [t.id, t]))

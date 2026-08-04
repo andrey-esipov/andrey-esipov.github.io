@@ -99,9 +99,9 @@ export function StravaCard() {
     return (
       <div className={`${cardClass} p-4`} data-category="activity">
         <div className="flex h-full flex-col">
-          <p className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+          <h2 className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
             Out and about
-          </p>
+          </h2>
           <h3 className="mt-1 font-serif text-[18px] leading-tight tracking-tight-card text-ink">
             Lacing up.
           </h3>
@@ -145,9 +145,9 @@ export function StravaCard() {
       </div>
 
       {/* Top-left eyebrow chip */}
-      <span className="pointer-events-none absolute left-3 top-3 z-20 rounded-full border border-hairline bg-surface px-2 py-0.5 text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating">
+      <h2 className="pointer-events-none absolute left-3 top-3 z-20 rounded-full border border-hairline bg-surface px-2 py-0.5 text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating">
         Out and about
-      </span>
+      </h2>
 
       {/* Top-right activity badge */}
       <span className="pointer-events-none absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-2 py-0.5 text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating">

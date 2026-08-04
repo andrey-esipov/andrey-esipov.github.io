@@ -61,9 +61,9 @@ export function LocationCard() {
         <p className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
           Based in
         </p>
-        <h3 className="mt-0.5 font-serif text-[16px] leading-[1.05] tracking-tight-card text-ink md:text-[17px]">
+        <h2 className="mt-0.5 font-serif text-[16px] leading-[1.05] tracking-tight-card text-ink md:text-[17px]">
           Nashville,&nbsp;TN.
-        </h3>
+        </h2>
       </div>
 
       {/* Recenter pill — top-right */}
@@ -101,7 +101,7 @@ export function LocationCard() {
         </button>
       </div>
 
-      <p className="pointer-events-none absolute bottom-1.5 left-2.5 z-20 text-[8px] text-ink-soft/70">
+      <p className="pointer-events-none absolute bottom-1.5 left-2.5 z-20 text-[8px] text-ink-soft">
         © OpenStreetMap
       </p>
     </div>

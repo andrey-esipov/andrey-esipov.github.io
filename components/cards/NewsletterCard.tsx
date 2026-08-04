@@ -1,53 +1,49 @@
 'use client'
 
-const HANDS_ON_URL = 'https://andreyesipov.substack.com'
-const HANDS_ON_ORANGE = '#E8743C'
+import { NEWSLETTER } from '@/lib/content'
+
+const ORANGE = '#E8743C'
 
 /**
- * Compact 1×1 tile for the Hands On newsletter. Click anywhere opens
- * Substack in a new tab. Matches the favicon/wordmark italic-serif
- * letterforms with the orange period dot.
+ * Newsletter tile for "hands on". Click anywhere opens Substack. Matches the
+ * wordmark: italic serif with the orange period.
  */
 export function NewsletterCard() {
   return (
     <a
-      href={HANDS_ON_URL}
+      href={NEWSLETTER.href}
       target="_blank"
       rel="noopener noreferrer"
       data-category="projects"
-      aria-label="Hands On, Andrey's newsletter"
-      className="theme-transition group relative flex h-full w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 py-4 text-left shadow-card transition-[transform,box-shadow] duration-[260ms] ease-smooth hover:-translate-y-0.5 hover:shadow-card-hover"
+      aria-label={`${NEWSLETTER.name}, Andrey's newsletter`}
+      className="theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-5 text-left shadow-card transition-[transform,box-shadow] duration-[240ms] ease-smooth hover:-translate-y-1 hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:min-h-[190px]"
     >
-      <header className="flex w-full items-center justify-between">
-        <p className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+      <div className="flex w-full items-center justify-between">
+        <span className="text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">
           Newsletter
-        </p>
-        <p className="text-[9px] uppercase tracking-eyebrow text-ink-soft/70 transition-colors group-hover:text-ink-soft">
+        </span>
+        <span className="text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent">
           read &rarr;
-        </p>
-      </header>
+        </span>
+      </div>
 
       <div className="flex flex-1 flex-col items-center justify-center gap-3 py-2">
-        <h3
-          className="font-serif italic leading-none tracking-tight-display text-ink"
-          style={{ fontSize: 'clamp(36px, 4.6vw, 56px)' }}
+        <h2
+          className="font-serif italic leading-none tracking-tight-display text-ink transition-transform duration-500 ease-smooth group-hover:-translate-y-0.5"
+          style={{ fontSize: 'clamp(38px, 4.6vw, 54px)' }}
         >
-          hands on
-          <span style={{ color: HANDS_ON_ORANGE }}>.</span>
-        </h3>
+          {NEWSLETTER.name}
+          <span style={{ color: ORANGE }}>.</span>
+        </h2>
 
-        <p className="max-w-[26ch] text-center font-serif italic text-[13px] leading-snug text-ink-soft">
-          Practical AI for builders with full lives.
+        <p className="max-w-[26ch] text-balance text-center font-serif italic text-[13.5px] leading-snug text-ink-soft">
+          {NEWSLETTER.tagline}
         </p>
       </div>
 
-      <footer className="flex items-center justify-center">
-        <span
-          className="inline-block h-1.5 w-1.5 rounded-full"
-          style={{ background: HANDS_ON_ORANGE }}
-          aria-hidden="true"
-        />
-      </footer>
+      <div className="flex items-center justify-center">
+        <span className="inline-block h-1.5 w-1.5 rounded-full" style={{ background: ORANGE }} aria-hidden="true" />
+      </div>
     </a>
   )
 }

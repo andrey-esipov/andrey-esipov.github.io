@@ -1,39 +1,39 @@
 'use client'
 
 import { Hammer, BookOpen, Headphones } from 'lucide-react'
+import { Card, CardHeader } from '../ui/Card'
+import { NOW } from '@/lib/content'
 
-const NOW = [
-  { Icon: Hammer, label: 'Building', text: 'Rallo + Droplet' },
-  { Icon: BookOpen, label: 'Reading', text: 'Designing Data-Intensive Apps' },
-  { Icon: Headphones, label: 'Listening', text: 'Bonobo · Black Sands' },
+const ROWS = [
+  { Icon: Hammer, label: 'Building', text: NOW.building },
+  { Icon: BookOpen, label: 'Reading', text: NOW.reading },
+  { Icon: Headphones, label: 'Listening', text: NOW.listening },
 ] as const
 
 export function NowCard() {
   return (
-    <div
-      data-category="about"
-      className="theme-transition relative flex h-full flex-col justify-center gap-3 overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 py-5 shadow-card"
+    <Card
+      category="about"
+      tone="surface-2"
+      density="compact"
+      className="min-h-[188px]"
+      contentClassName="justify-center gap-4"
     >
-      <div className="flex items-center justify-between">
-        <p className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
-          Now
-        </p>
-        <p className="text-[10px] text-ink-soft/70">Apr 2026</p>
-      </div>
+      <CardHeader as="h2" eyebrow="Now" aside={NOW.updated} />
 
-      <div className="space-y-2.5">
-        {NOW.map(({ Icon, label, text }) => (
+      <div className="space-y-3">
+        {ROWS.map(({ Icon, label, text }) => (
           <div key={label} className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <Icon className="h-3 w-3 shrink-0 text-ink-soft" strokeWidth={2.2} />
+              <Icon className="h-3 w-3 shrink-0 text-accent" strokeWidth={2.4} />
               <span className="text-[9.5px] font-semibold uppercase tracking-eyebrow text-ink-soft">
                 {label}
               </span>
             </div>
-            <p className="mt-0.5 truncate text-[12.5px] text-ink">{text}</p>
+            <p className="mt-0.5 truncate text-[13px] font-medium text-ink">{text}</p>
           </div>
         ))}
       </div>
-    </div>
+    </Card>
   )
 }

@@ -1,144 +1,197 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { ProjectDetail } from '@/components/ProjectDetail'
+import { DeviceFrame } from '@/components/detail/DeviceFrame'
+import { SectionHeading } from '@/components/detail/SectionHeading'
 import { DropletGlyph } from '@/components/visuals/DropletGlyph'
+import { Reveal } from '@/components/motion/Reveal'
+
+const TEAL = '#0E7C86'
 
 export const metadata: Metadata = {
-  title: 'Droplet · water-saving control for Rain Bird sprinklers',
+  title: 'Droplet · Weather-aware sprinkler control — Andrey Esipov',
   description:
-    'Droplet: a modern, open-source replacement for the Rain Bird app that waters the right amount using free weather data, and proves the savings in real dollars.',
+    'Droplet is an open-source layer on top of a Rain Bird controller. It waters the amount your yard actually needs using free weather data, and shows the savings back in real dollars, with no extra hardware.',
+  openGraph: {
+    title: 'Droplet · Your sprinklers, but they read the weather',
+    description:
+      'A weather-aware replacement for the Rain Bird app that proves its savings in real dollars.',
+    url: 'https://andrey-esipov.github.io/droplet',
+    images: ['/droplet-dashboard.jpg'],
+  },
 }
 
-const TILE = 'rounded-card border border-hairline/60 shadow-card overflow-hidden'
+const FLOW = [
+  {
+    src: '/droplet-reveal.jpg',
+    alt: 'Droplet onboarding result: your water balance reads underwatering, with a recommended schedule',
+    step: 'Set up',
+    caption: 'Answer a few questions, get a weather-adjusted schedule.',
+  },
+  {
+    src: '/droplet-dashboard.jpg',
+    alt: 'Droplet home: this week’s watering is on target',
+    step: 'Every day',
+    caption: 'One glance says whether this week is on target.',
+  },
+  {
+    src: '/droplet-savings.jpg',
+    alt: 'Droplet savings: real dollars, right-sized to the weather',
+    step: 'The proof',
+    caption: 'The savings, back in real dollars.',
+  },
+]
 
-function WordmarkTile() {
-  return (
-    <div className={`${TILE} bg-surface flex flex-col justify-center gap-4 p-8 md:p-10 lg:col-span-8`}>
-      <DropletGlyph className="h-12 w-12" />
-      <span className="font-serif text-[72px] leading-none tracking-tight-display text-ink md:text-[104px]">
-        Droplet<span style={{ color: '#0E7C86' }}>.</span>
-      </span>
-      <p className="max-w-[34ch] text-[15px] leading-relaxed text-ink-soft md:text-base">
-        Real dollars, right-sized to the weather. The sprinkler app that waters
-        only what your yard needs.
-      </p>
-    </div>
-  )
-}
-
-function GlyphTile() {
-  return (
-    <div
-      className={`${TILE} flex items-center justify-center p-10 lg:col-span-4`}
-      style={{ background: 'linear-gradient(150deg, rgb(var(--sky)) 0%, rgb(var(--sage)) 100%)' }}
-    >
-      <DropletGlyph className="h-28 w-28 drop-shadow-[0_18px_30px_rgb(var(--shadow-rgb)/0.22)]" />
-    </div>
-  )
-}
-
-function ScreenTile({ src, alt, label }: { src: string; alt: string; label: string }) {
-  return (
-    <div className={`${TILE} bg-surface-2 p-3 lg:col-span-4`}>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem]">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 360px, 100vw"
-          className="object-cover object-top"
-        />
-      </div>
-      <p className="px-1.5 pb-1 pt-3 text-[12px] font-medium tracking-tight-card text-ink-soft">{label}</p>
-    </div>
-  )
-}
-
-function ModeTile({
-  eyebrow,
-  title,
-  body,
-  tone,
-}: {
-  eyebrow: string
-  title: string
-  body: string
-  tone: 'surface-2' | 'sage'
-}) {
-  const bg = tone === 'sage' ? 'bg-sage' : 'bg-surface-2'
-  return (
-    <div className={`${TILE} ${bg} p-7 md:p-8 lg:col-span-6`}>
-      <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-ink-soft">{eyebrow}</p>
-      <h4 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-[26px]">{title}</h4>
-      <p className="mt-3 text-[14px] leading-relaxed text-ink-soft md:text-[15px]">{body}</p>
-    </div>
-  )
-}
-
-function MethodologyTile() {
-  return (
-    <div className={`${TILE} bg-surface p-7 md:p-8 lg:col-span-12`}>
-      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-ink-soft">No sensors</p>
-          <h4 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-[26px]">
-            Savings you can see, not guess.
-          </h4>
-          <p className="mt-3 max-w-[60ch] text-[14px] leading-relaxed text-ink-soft md:text-[15px]">
-            Droplet estimates your water use and cost from your setup and local
-            weather. No flow meters, no catch-cups. It&rsquo;s an honest model,
-            labelled as an estimate, that turns &ldquo;am I overwatering?&rdquo;
-            into a number in dollars.
-          </p>
-        </div>
-        <div className="flex shrink-0 items-end gap-3">
-          <span className="font-serif text-[44px] leading-none tracking-tight-display text-ink md:text-[56px]">
-            +$2.29
-          </span>
-          <span className="pb-1 text-[13px] text-ink-soft">/ mo, weather-adjusted</span>
-        </div>
-      </div>
-    </div>
-  )
-}
+const MODES = [
+  {
+    eyebrow: 'Local mode',
+    title: 'Just the app, no extra hardware.',
+    body: 'On your home WiFi it talks straight to the controller: manual control, schedules, and sensor-free savings estimates.',
+  },
+  {
+    eyebrow: 'Smart mode',
+    title: 'An always-on bridge for hands-off watering.',
+    body: 'Add a small service on a Mac, Pi, or NAS for weather-based watering while you are away, plus history, notifications, remote access, and an AI assistant.',
+  },
+]
 
 export default function DropletPage() {
   return (
     <ProjectDetail
-      title="Droplet"
-      tagline="Water the right amount, and prove the savings in real dollars."
-      tags={[
-        { label: 'Rain Bird LNK' },
-        { label: 'Expo / React Native' },
-        { label: 'Open source' },
+      projectId="droplet"
+      tagline="Your sprinklers, but they read the weather."
+      dotColor={TEAL}
+      tags={[{ label: 'Rain Bird LNK' }, { label: 'Expo / React Native' }, { label: 'Open source' }]}
+      specs={[
+        { k: 'Stack', v: 'Expo · React Native' },
+        { k: 'Controller', v: 'Rain Bird LNK' },
+        { k: 'License', v: 'Open source' },
       ]}
-      body={[
-        "Droplet is the sprinkler app I'm building to replace Rain Bird's flaky official one. Its whole job is to water the right amount and cut your water bill, then show the savings back to you in real dollars.",
-        "It leans on free, accurate weather and evapotranspiration data to apply only what your yard actually needs, and estimates usage and cost without any extra hardware. No flow meters, no catch-cups to bury in the lawn.",
-        "Run it local-only on your home WiFi, or add an always-on bridge for weather-based watering while you're away, history, notifications, and an AI assistant. Open-source, and in active development.",
+      intro={[
+        'Droplet is the sprinkler app I am building to replace Rain Bird’s flaky official one. Its whole job is to water the right amount and cut your water bill, then show the savings back to you in real dollars.',
+        'It leans on free, accurate weather and evapotranspiration data to apply only what your yard needs, and estimates usage and cost with no extra hardware. No flow meters, no catch-cups buried in the lawn.',
+        'Run it local-only on your home WiFi, or add an always-on bridge for weather-based watering while you are away. Open-source, and in active development.',
       ]}
-      showcase={
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-6 md:gap-6 lg:grid-cols-12">
-          <WordmarkTile />
-          <GlyphTile />
-          <ScreenTile src="/droplet-dashboard.jpg" alt="Droplet dashboard: this week's watering, on target" label="On-target watering, at a glance." />
-          <ScreenTile src="/droplet-reveal.jpg" alt="Droplet onboarding: your water balance result" label="A weather-adjusted schedule in a minute." />
-          <ScreenTile src="/droplet-savings.jpg" alt="Droplet savings: real dollars, right-sized to the weather" label="Savings, in real dollars." />
-          <ModeTile
-            eyebrow="Local mode"
-            title="Just the app, no extra hardware."
-            body="On your home WiFi it talks straight to your controller: manual control, schedules, and sensor-free savings estimates."
-            tone="surface-2"
-          />
-          <ModeTile
-            eyebrow="Smart mode"
-            title="An always-on bridge for hands-off watering."
-            body="Add a small service on a Mac, Pi, or NAS for bulletproof weather-based watering while you're away, plus history, notifications, remote access, and an AI assistant."
-            tone="sage"
-          />
-          <MethodologyTile />
+      hero={
+        <div className="relative overflow-hidden rounded-card border border-hairline bg-gradient-to-br from-sky/70 via-surface-2 to-sage/60 p-8 md:p-12">
+          <div className="mx-auto w-full max-w-[280px]">
+            <DeviceFrame
+              src="/droplet-dashboard.jpg"
+              alt="Droplet home screen showing this week’s watering on target"
+              width={680}
+              height={1452}
+              sizes="(min-width: 1024px) 280px, 70vw"
+              priority
+            />
+          </div>
         </div>
       }
-    />
+    >
+      {/* The flow */}
+      <section className="mt-20 md:mt-28">
+        <Reveal>
+          <SectionHeading
+            eyebrow="The flow"
+            title="Set it up, forget it, see what it saved."
+            lead="Three screens that carry the whole product: a schedule tuned to the weather, a daily read, and the dollars behind it."
+          />
+        </Reveal>
+        <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
+          {FLOW.map((s, i) => (
+            <Reveal key={s.src} delay={i * 90} variant="blur">
+              <li>
+                <div className="mx-auto w-full max-w-[240px]">
+                  <DeviceFrame
+                    src={s.src}
+                    alt={s.alt}
+                    width={680}
+                    height={1452}
+                    sizes="(min-width: 640px) 240px, 70vw"
+                  />
+                </div>
+                <p className="mt-5 text-eyebrow uppercase tracking-eyebrow" style={{ color: TEAL }}>
+                  {String(i + 1).padStart(2, '0')} · {s.step}
+                </p>
+                <p className="mt-1.5 text-[14px] leading-snug text-ink-soft">{s.caption}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
+      {/* Savings */}
+      <section className="mt-20 md:mt-28">
+        <Reveal>
+          <div className="rounded-card border border-hairline bg-surface p-8 shadow-card md:p-12">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-14">
+              <div>
+                <div className="flex items-center gap-3">
+                  <DropletGlyph className="h-9 w-9" />
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
+                    No sensors
+                  </p>
+                </div>
+                <h2 className="mt-4 font-serif text-display-sm tracking-tight-display text-ink">
+                  Savings you can see, not guess.
+                </h2>
+                <p className="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-ink-soft md:text-base">
+                  Droplet works out your water use and cost from your setup and local
+                  weather, turning &ldquo;am I overwatering?&rdquo; into a number in
+                  dollars.
+                </p>
+              </div>
+              <div className="rounded-card border border-hairline bg-surface-2 p-8">
+                <div className="flex items-center justify-between">
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
+                    Healthier watering
+                  </p>
+                  <span className="inline-flex items-center rounded-full border border-hairline bg-surface px-2.5 py-1 text-[11px] font-medium text-ink-soft">
+                    Estimated
+                  </span>
+                </div>
+                <div className="mt-4 flex items-end gap-2">
+                  <span
+                    className="font-serif text-[56px] leading-none tracking-tight-display md:text-[68px]"
+                    style={{ color: TEAL }}
+                  >
+                    +$2.29
+                  </span>
+                  <span className="pb-2 text-[13px] text-ink-soft">/ mo</span>
+                </div>
+                <p className="mt-4 text-[14px] leading-relaxed text-ink-soft">
+                  Weather-adjusted, from your setup and local rates.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Modes */}
+      <section className="mt-20 md:mt-28">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Two ways to run it"
+            title="Start with the app. Add the bridge when you want it."
+          />
+        </Reveal>
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          {MODES.map((m, i) => (
+            <Reveal key={m.eyebrow} delay={i * 80}>
+              <div className="flex h-full flex-col rounded-card border border-hairline bg-surface p-7 shadow-card md:p-8">
+                <p className="text-eyebrow uppercase tracking-eyebrow" style={{ color: TEAL }}>
+                  {m.eyebrow}
+                </p>
+                <h3 className="mt-3 font-serif text-[24px] leading-tight tracking-tight-card text-ink md:text-[26px]">
+                  {m.title}
+                </h3>
+                <p className="mt-3 text-[14px] leading-relaxed text-ink-soft md:text-[15px]">
+                  {m.body}
+                </p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </ProjectDetail>
   )
 }

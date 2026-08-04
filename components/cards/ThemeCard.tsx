@@ -39,11 +39,11 @@ export function ThemeCard() {
   return (
     <div
       data-category="meta"
-      className="theme-transition relative flex h-full flex-col items-center justify-center gap-4 overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 py-5 shadow-card"
+      className="theme-transition relative flex h-full flex-col items-center justify-center gap-4 overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 py-4 shadow-card"
     >
-      <p className="absolute left-5 top-4 text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+      <h2 className="absolute left-5 top-4 text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
         Theme
-      </p>
+      </h2>
 
       {/* Slider track + thumb */}
       <div className="relative h-9 w-full max-w-[210px] overflow-hidden rounded-full border border-hairline/60 bg-surface-2">

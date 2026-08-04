@@ -3,16 +3,23 @@
 import { useEffect } from 'react'
 
 /**
- * Subtle hover-tick sound across bento tiles. Uses the Web Audio API to
- * synthesize a brief downward-swept "click" — no audio file needed.
+ * Optional, opt-in hover-tick sound across bento tiles. Synthesized with the
+ * Web Audio API (no audio file), a single very quiet lowpassed sine pulse.
  *
- * The first user gesture (click/keydown/touch) unlocks the AudioContext;
- * subsequent mouseover entries on `[data-category]` cards play the tick.
- * Disabled on touch-primary devices and when the user prefers reduced motion.
+ * Silent by default. It plays nothing — and attaches no hover listeners and
+ * creates no AudioContext — unless the user has explicitly opted in by setting
+ * `localStorage['andrey-tile-sounds'] = 'on'` (or dispatching a
+ * `tilesounds:toggle` event with `{ detail: { enabled: true } }`). Even once
+ * enabled, the AudioContext is only created after a real user gesture, so this
+ * never autoplays audio. Turning it off tears the context down again.
  */
+const STORAGE_KEY = 'andrey-tile-sounds'
+const TOGGLE_EVENT = 'tilesounds:toggle'
+
 export function TileSounds() {
   useEffect(() => {
     if (typeof window === 'undefined') return
+    // Respect reduced-motion and touch-primary devices regardless of opt-in.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (window.matchMedia('(pointer: coarse)').matches) return
 
@@ -23,6 +30,7 @@ export function TileSounds() {
 
     let ctx: AudioContext | null = null
     let unlocked = false
+    let active = false
     let lastEl: Element | null = null
     let lastPlayedAt = 0
 
@@ -30,7 +38,7 @@ export function TileSounds() {
       if (unlocked) return
       try {
         ctx = new Ctor!()
-        // Some browsers leave the context "suspended" until resumed
+        // Some browsers leave the context "suspended" until resumed.
         ctx.resume?.().catch(() => {})
         unlocked = true
       } catch {
@@ -44,9 +52,8 @@ export function TileSounds() {
       if (now - lastPlayedAt < 140) return
       lastPlayedAt = now
 
-      // Near-subliminal hover tick — a single very quiet sine pulse,
-      // lowpassed to take any edge off. Tuned to the kind of click you
-      // hear on portfolio sites: present but never demanding attention.
+      // Near-subliminal hover tick — a single very quiet sine pulse, lowpassed
+      // to take any edge off. Present but never demanding attention.
       const t = ctx.currentTime
       const lp = ctx.createBiquadFilter()
       lp.type = 'lowpass'
@@ -80,19 +87,65 @@ export function TileSounds() {
       lastEl = null
     }
 
-    document.addEventListener('click', unlock, { once: true, passive: true })
-    document.addEventListener('keydown', unlock, { once: true })
-    document.addEventListener('touchstart', unlock, { once: true, passive: true })
-    document.addEventListener('mouseover', onMouseOver, { passive: true })
-    document.body?.addEventListener('mouseleave', onLeaveBody)
+    function activate() {
+      if (active) return
+      active = true
+      // Audio only ever starts after a genuine user gesture — no autoplay.
+      document.addEventListener('click', unlock, { once: true, passive: true })
+      document.addEventListener('keydown', unlock, { once: true })
+      document.addEventListener('touchstart', unlock, { once: true, passive: true })
+      document.addEventListener('mouseover', onMouseOver, { passive: true })
+      document.body?.addEventListener('mouseleave', onLeaveBody)
+    }
 
-    return () => {
+    function deactivate() {
+      if (!active) return
+      active = false
+      lastEl = null
       document.removeEventListener('click', unlock)
       document.removeEventListener('keydown', unlock)
       document.removeEventListener('touchstart', unlock)
       document.removeEventListener('mouseover', onMouseOver)
       document.body?.removeEventListener('mouseleave', onLeaveBody)
       ctx?.close().catch(() => {})
+      ctx = null
+      unlocked = false
+    }
+
+    function isOptedIn(): boolean {
+      try {
+        return window.localStorage.getItem(STORAGE_KEY) === 'on'
+      } catch {
+        return false
+      }
+    }
+
+    function sync() {
+      if (isOptedIn()) activate()
+      else deactivate()
+    }
+
+    // Live toggles from other surfaces (command palette, a settings control).
+    function onToggle(e: Event) {
+      const enabled = (e as CustomEvent<{ enabled?: boolean }>).detail?.enabled
+      if (enabled === undefined) return sync()
+      if (enabled) activate()
+      else deactivate()
+    }
+    function onStorage(e: StorageEvent) {
+      if (e.key === STORAGE_KEY) sync()
+    }
+
+    window.addEventListener(TOGGLE_EVENT, onToggle as EventListener)
+    window.addEventListener('storage', onStorage)
+
+    // Default state: silent. Only turns on if the user has already opted in.
+    sync()
+
+    return () => {
+      window.removeEventListener(TOGGLE_EVENT, onToggle as EventListener)
+      window.removeEventListener('storage', onStorage)
+      deactivate()
     }
   }, [])
 

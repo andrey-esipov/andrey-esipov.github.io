@@ -68,13 +68,13 @@ export function CoffeeCard() {
       onClick={tap}
       data-category="about"
       aria-label="Brew another espresso"
-      className="theme-transition group relative flex h-full w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 py-4 text-left shadow-card transition-shadow hover:shadow-card-hover"
+      className="theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface-2 px-5 py-4 text-left shadow-card transition-[transform,box-shadow] duration-[240ms] ease-smooth hover:-translate-y-1 hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:min-h-[190px]"
     >
-      <header className="flex w-full items-center justify-between">
-        <p className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+      <header className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
+        <h2 className="whitespace-nowrap text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">
           Espresso
-        </p>
-        <p className="text-[9px] uppercase tracking-eyebrow text-ink-soft/70 transition-colors group-hover:text-ink-soft">
+        </h2>
+        <p className="whitespace-nowrap text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent">
           tap to brew &rarr;
         </p>
       </header>
@@ -87,7 +87,7 @@ export function CoffeeCard() {
               Espresso fill + crema follow the `level` motion value. */}
           <svg
             viewBox="0 0 100 78"
-            className="h-[92px] w-[118px] text-ink"
+            className="h-[68px] w-[88px] md:h-[92px] md:w-[118px] text-ink"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.6"

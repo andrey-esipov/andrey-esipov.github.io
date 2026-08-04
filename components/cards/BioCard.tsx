@@ -2,9 +2,10 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ComponentType } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Linkedin, Github, Mail } from 'lucide-react'
+import { PERSON, SOCIALS } from '@/lib/content'
 
 function XIcon({ className = '' }: { className?: string }) {
   return (
@@ -17,12 +18,15 @@ function XIcon({ className = '' }: { className?: string }) {
   )
 }
 
-const SOCIALS = [
-  { Icon: Linkedin, href: 'https://www.linkedin.com/in/andrey-esipov/', label: 'LinkedIn' },
-  { Icon: Github,   href: 'https://github.com/andrey-esipov',          label: 'GitHub'   },
-  { Icon: XIcon,    href: 'https://x.com/andreyesipov',                label: 'X'        },
-  { Icon: Mail,     href: 'mailto:andrey.esipov@outlook.com',           label: 'Email'    },
-] as const
+const ICONS: Record<string, ComponentType<{ className?: string }>> = {
+  LinkedIn: Linkedin,
+  GitHub: Github,
+  X: XIcon,
+  Email: Mail,
+}
+
+/** Social links that live on the bio card. Substack has its own tile. */
+const BIO_SOCIALS = SOCIALS.filter((s) => s.label in ICONS)
 
 export function BioCard() {
   const ref = useRef<HTMLDivElement>(null)
@@ -44,7 +48,8 @@ export function BioCard() {
   }
   function handleLeave() {
     setHovering(false)
-    x.set(0); y.set(0)
+    x.set(0)
+    y.set(0)
   }
   function triggerWave() {
     setWaving(true)
@@ -54,8 +59,11 @@ export function BioCard() {
   return (
     <div
       data-category="bio"
-      className="relative h-full overflow-hidden rounded-card border border-hairline/60 bg-surface shadow-card transition-[background-color,border-color] duration-[260ms] ease-smooth theme-transition perspective-container"
+      className="theme-transition perspective-container relative h-full overflow-hidden rounded-card border border-hairline/60 bg-surface shadow-card transition-[background-color,border-color] duration-[260ms] ease-smooth"
     >
+      {/* Warm corner glow */}
+      <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-butter/40 blur-3xl" />
+
       <motion.div
         ref={ref}
         onMouseMove={handleMouseMove}
@@ -66,7 +74,7 @@ export function BioCard() {
           rotateY: hovering ? rotateY : 0,
           transformStyle: 'preserve-3d',
         }}
-        className="flex h-full items-center gap-4 p-5 md:gap-5 md:p-6 lg:gap-6 lg:p-7"
+        className="relative flex h-full items-center gap-5 p-6 md:gap-6 md:p-7 lg:gap-7 lg:p-8"
       >
         {/* Avatar — click to wave */}
         <button
@@ -76,44 +84,44 @@ export function BioCard() {
           title="Wave hello"
           className="relative shrink-0 overflow-hidden rounded-full shadow-card outline-none ring-accent/40 focus-visible:ring-2"
           style={{
-            transform: hovering ? 'translateZ(26px)' : 'translateZ(0)',
+            transform: hovering ? 'translateZ(30px)' : 'translateZ(0)',
             transition: 'transform .35s cubic-bezier(.2,.7,.3,1)',
           }}
         >
           <Image
-            src="/avatar.png"
-            alt="Andrey, illustrated portrait"
+            src={PERSON.avatar}
+            alt={`${PERSON.firstName}, illustrated portrait`}
             width={736}
             height={736}
             priority
-            className={`h-16 w-16 object-cover object-top md:h-[72px] md:w-[72px] lg:h-[84px] lg:w-[84px] ${waving ? 'wave-once' : ''}`}
+            className={`h-[76px] w-[76px] object-cover object-top md:h-[92px] md:w-[92px] lg:h-[104px] lg:w-[104px] ${
+              waving ? 'wave-once' : ''
+            }`}
           />
         </button>
 
-        {/* Name, brief, and socials */}
+        {/* Name, brief, socials */}
         <div
           className="min-w-0 flex-1"
           style={{
-            transform: hovering ? 'translateZ(16px)' : 'translateZ(0)',
+            transform: hovering ? 'translateZ(18px)' : 'translateZ(0)',
             transition: 'transform .35s cubic-bezier(.2,.7,.3,1)',
           }}
         >
-          <p className="font-serif text-[19px] leading-[1.2] tracking-tight-display text-ink md:text-[21px] lg:text-[23px] lg:leading-[1.18]">
-            I&rsquo;m{' '}
-            <span className="font-serif italic text-accent">Andrey</span>
-            <span className="text-ink-soft">, a product manager at </span>
-            <span className="text-ink">Microsoft</span>
+          <h1 className="font-serif text-[24px] leading-[1.12] tracking-tight-display text-ink md:text-[27px] lg:text-[30px]">
+            I&rsquo;m <span className="italic text-accent">{PERSON.firstName}</span>
+            <span className="text-ink-soft">, {PERSON.role.toLowerCase()} at </span>
+            <span className="text-ink">{PERSON.company}</span>
             <span className="text-ink-soft">.</span>
+          </h1>
+
+          <p className="mt-2.5 max-w-[52ch] text-[13px] leading-[1.55] text-ink-soft md:text-[13.5px]">
+            {PERSON.intro}
           </p>
 
-          <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-soft md:text-[13px] lg:mt-2 lg:text-[13.5px] lg:leading-[1.55]">
-            I work on OneDrive, where hundreds of millions of people trust their
-            files to sync quietly in the background. Off the clock: dad of three,
-            endurance athlete, building with AI on weekends.
-          </p>
-
-          <div className="mt-3 flex items-center gap-2 lg:mt-3.5">
-            {SOCIALS.map(({ Icon, href, label }) => {
+          <div className="mt-4 flex items-center gap-2">
+            {BIO_SOCIALS.map(({ label, href }) => {
+              const Icon = ICONS[label]
               const external = href.startsWith('http')
               return (
                 <Link
@@ -122,9 +130,9 @@ export function BioCard() {
                   target={external ? '_blank' : undefined}
                   rel={external ? 'noopener noreferrer' : undefined}
                   aria-label={label}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface-2 text-ink-soft transition-all duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-surface hover:text-ink lg:h-8 lg:w-8"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-surface-2 text-ink-soft transition-[transform,background-color,color] duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-accent hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-4 w-4" />
                 </Link>
               )
             })}
