@@ -5,7 +5,7 @@ import { SectionHeading } from '@/components/detail/SectionHeading'
 import { Reveal } from '@/components/motion/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Rallo · An AI tennis coach for iOS — Andrey Esipov',
+  title: 'Rallo · An on-device tennis coach for iOS — Andrey Esipov',
   description:
     'Rallo is an on-device tennis coach for iPhone. Point your phone at the court and it reads your stance, contact point, and follow-through, then tells you the one thing to change next.',
   openGraph: {

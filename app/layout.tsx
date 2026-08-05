@@ -3,7 +3,6 @@ import { serif, sans } from './fonts'
 import { ThemeProvider, ThemeBootstrapScript } from '@/components/ThemeProvider'
 import { CommandPaletteProvider } from '@/components/command/CommandPaletteProvider'
 import { MouseSpotlight } from '@/components/MouseSpotlight'
-import { TileSounds } from '@/components/TileSounds'
 import { PERSON, SOCIALS, CREDENTIALS } from '@/lib/content'
 import './globals.css'
 
@@ -156,7 +155,6 @@ export default function RootLayout({
         </a>
         <ThemeProvider>
           <MouseSpotlight />
-          <TileSounds />
           <CommandPaletteProvider>
             <div id="main-content">{children}</div>
           </CommandPaletteProvider>

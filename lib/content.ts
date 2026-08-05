@@ -107,9 +107,9 @@ export type Credential = {
 
 export const CREDENTIALS: ReadonlyArray<Credential> = [
   { school: 'Stanford',  detail: 'Artificial Intelligence',        year: 'Now',       logo: '/schools/stanford.png', current: true },
-  { school: 'Harvard',   detail: 'Data Science',                   year: "'23",       logo: '/schools/harvard.png' },
-  { school: 'Arizona',   detail: 'Management Information Systems', year: "'12",       logo: '/schools/arizona.png' },
-  { school: 'Tennessee', detail: 'MIS, and an MBA',                year: "'09 · '10", logo: '/schools/utm.png' },
+  { school: 'Harvard',   detail: 'Data Science',                   year: '’23',      logo: '/schools/harvard.png' },
+  { school: 'Arizona',   detail: 'Management Information Systems', year: '’12',      logo: '/schools/arizona.png' },
+  { school: 'Tennessee', detail: 'MIS, and an MBA',                year: '’09–’10',   logo: '/schools/utm.png' },
 ] as const
 
 /** Numbers that make the work legible at a glance. Keep these defensible. */

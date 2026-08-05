@@ -4,8 +4,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, type ComponentType } from 'react'
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
-import { Linkedin, Github, Mail } from 'lucide-react'
+import { Linkedin, Github, Mail, Sunrise, Sun, Sunset, Moon } from 'lucide-react'
 import { PERSON, SOCIALS } from '@/lib/content'
+import { useLocalTime, type DayPhase } from '@/components/motion/useLocalTime'
 
 function XIcon({ className = '' }: { className?: string }) {
   return (
@@ -25,6 +26,13 @@ const ICONS: Record<string, ComponentType<{ className?: string }>> = {
   Email: Mail,
 }
 
+const PHASE_ICON: Record<DayPhase, ComponentType<{ className?: string }>> = {
+  sunrise: Sunrise,
+  day: Sun,
+  sunset: Sunset,
+  night: Moon,
+}
+
 /** Social links that live on the bio card. Substack has its own tile. */
 const BIO_SOCIALS = SOCIALS.filter((s) => s.label in ICONS)
 
@@ -32,6 +40,8 @@ export function BioCard() {
   const ref = useRef<HTMLDivElement>(null)
   const [hovering, setHovering] = useState(false)
   const [waving, setWaving] = useState(false)
+  const { phase, phaseLabel, ready } = useLocalTime()
+  const PhaseIcon = PHASE_ICON[phase]
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -76,29 +86,50 @@ export function BioCard() {
         }}
         className="relative flex h-full items-center gap-5 p-6 md:gap-6 md:p-7 lg:gap-7 lg:p-8"
       >
-        {/* Avatar — click to wave */}
-        <button
-          type="button"
-          onClick={triggerWave}
-          aria-label="Wave hello"
-          title="Wave hello"
-          className="relative shrink-0 overflow-hidden rounded-full shadow-card outline-none ring-accent/40 focus-visible:ring-2"
+        {/* Portrait — framed, click to wave, with a live day-phase badge */}
+        <div
+          className="relative shrink-0"
           style={{
             transform: hovering ? 'translateZ(30px)' : 'translateZ(0)',
             transition: 'transform .35s cubic-bezier(.2,.7,.3,1)',
           }}
         >
-          <Image
-            src={PERSON.avatar}
-            alt={`${PERSON.firstName}, illustrated portrait`}
-            width={736}
-            height={736}
-            priority
-            className={`h-[76px] w-[76px] object-cover object-top md:h-[92px] md:w-[92px] lg:h-[104px] lg:w-[104px] ${
-              waving ? 'wave-once' : ''
-            }`}
-          />
-        </button>
+          {/* Backing plate — lifts the portrait off the surface */}
+          <div className="pointer-events-none absolute -inset-1.5 rounded-full bg-surface-2 shadow-card ring-1 ring-hairline" />
+          <div className="pointer-events-none absolute -inset-1.5 rounded-full bg-gradient-to-b from-butter/25 to-transparent" />
+
+          <button
+            type="button"
+            onClick={triggerWave}
+            aria-label="Wave hello"
+            title="Wave hello"
+            className="relative block overflow-hidden rounded-full shadow-card outline-none ring-1 ring-hairline focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <Image
+              src={PERSON.avatar}
+              alt={`${PERSON.firstName}, illustrated portrait`}
+              width={736}
+              height={736}
+              priority
+              className={`h-[76px] w-[76px] object-cover object-top md:h-[92px] md:w-[92px] lg:h-[104px] lg:w-[104px] ${
+                waving ? 'wave-once' : ''
+              }`}
+            />
+          </button>
+
+          {/* Live day-phase badge — reflects the real hour in Nashville.
+              Rendered only after hydration so it never flashes the wrong
+              phase; absolutely positioned, so it costs no layout shift. */}
+          {ready && (
+            <span
+              title={`Nashville, ${phaseLabel}`}
+              className="absolute -bottom-1 -right-1 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-accent shadow-floating"
+            >
+              <span className="absolute inset-0 rounded-full bg-accent/25 animate-breathe" />
+              <PhaseIcon className="relative h-3.5 w-3.5" />
+            </span>
+          )}
+        </div>
 
         {/* Name, brief, socials */}
         <div
@@ -115,27 +146,34 @@ export function BioCard() {
             <span className="text-ink-soft">.</span>
           </h1>
 
-          <p className="mt-2.5 max-w-[52ch] text-[13px] leading-[1.55] text-ink-soft md:text-[13.5px]">
+          <p className="mt-2.5 max-w-[52ch] text-lede text-ink-soft">
             {PERSON.intro}
           </p>
 
-          <div className="mt-4 flex items-center gap-2">
-            {BIO_SOCIALS.map(({ label, href }) => {
-              const Icon = ICONS[label]
-              const external = href.startsWith('http')
-              return (
-                <Link
-                  key={label}
-                  href={href}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-surface-2 text-ink-soft transition-[transform,background-color,color] duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-accent hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
-                >
-                  <Icon className="h-4 w-4" />
-                </Link>
-              )
-            })}
+          {/* Where to find me — 44px targets, not an afterthought */}
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+              Find me
+            </span>
+            <div className="flex items-center gap-1.5">
+              {BIO_SOCIALS.map(({ label, href }) => {
+                const Icon = ICONS[label]
+                const external = href.startsWith('http')
+                return (
+                  <Link
+                    key={label}
+                    href={href}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    aria-label={label}
+                    title={label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface-2 text-ink-soft transition-[transform,background-color,color] duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-accent hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    <Icon className="h-[18px] w-[18px]" />
+                  </Link>
+                )
+              })}
+            </div>
           </div>
         </div>
       </motion.div>

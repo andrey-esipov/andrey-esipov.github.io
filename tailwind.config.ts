@@ -52,6 +52,15 @@ const config: Config = {
        */
       fontSize: {
         eyebrow: ['10px', { lineHeight: '1', letterSpacing: '0.08em' }],
+        /*
+         * Bento tiles tempt you into 12px body copy because it always fits.
+         * It also makes the site unreadable to anyone over forty. These three
+         * are the only sizes sentences are allowed to use; the row heights in
+         * Site.tsx are sized around them rather than the other way round.
+         */
+        lede: ['16px', { lineHeight: '1.5', letterSpacing: '-0.01em' }],
+        body: ['15px', { lineHeight: '1.5', letterSpacing: '-0.01em' }],
+        'body-sm': ['13.5px', { lineHeight: '1.45', letterSpacing: '-0.005em' }],
         'display-sm': ['clamp(28px, 3.4vw, 40px)', { lineHeight: '1.08', letterSpacing: '-0.02em' }],
         'display-md': ['clamp(36px, 5.2vw, 64px)', { lineHeight: '1.04', letterSpacing: '-0.025em' }],
         'display-lg': ['clamp(48px, 8vw, 104px)', { lineHeight: '0.98', letterSpacing: '-0.03em' }],

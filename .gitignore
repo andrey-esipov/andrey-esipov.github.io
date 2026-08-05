@@ -20,3 +20,4 @@ out/
 tsconfig.tsbuildinfo
 .gstack/
 .impeccable/
+.playwright-mcp/

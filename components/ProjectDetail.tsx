@@ -61,7 +61,7 @@ export function ProjectDetail({
       <header className="mx-auto flex w-full max-w-[1240px] items-center justify-between px-5 pt-6 md:px-8 lg:px-12">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 rounded-full border border-hairline bg-surface py-2 pl-2.5 pr-4 text-[13px] font-medium text-ink shadow-pill transition-all duration-200 ease-smooth hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+          className="group inline-flex items-center gap-2 rounded-full border border-hairline bg-surface py-2 pl-2.5 pr-4 text-[14px] font-medium text-ink shadow-pill transition-all duration-200 ease-smooth hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
           <ArrowLeft
             className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:-translate-x-0.5"
@@ -108,7 +108,7 @@ export function ProjectDetail({
                           href={tag.href}
                           target={tag.external ? '_blank' : undefined}
                           rel={tag.external ? 'noopener noreferrer' : undefined}
-                          className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-pill transition-colors duration-200 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+                          className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3.5 py-1.5 text-[14px] font-medium text-ink shadow-pill transition-colors duration-200 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
                         >
                           {tag.label}
                           <span aria-hidden className="text-ink-soft">
@@ -119,7 +119,7 @@ export function ProjectDetail({
                     ) : (
                       <li
                         key={tag.label}
-                        className="inline-flex items-center rounded-full border border-hairline bg-surface-2 px-3.5 py-1.5 text-[13px] font-medium text-ink-soft"
+                        className="inline-flex items-center rounded-full border border-hairline bg-surface-2 px-3.5 py-1.5 text-[14px] font-medium text-ink-soft"
                       >
                         {tag.label}
                       </li>
@@ -140,7 +140,7 @@ export function ProjectDetail({
                       <dt className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
                         {s.k}
                       </dt>
-                      <dd className="text-right text-[13px] font-medium text-ink">{s.v}</dd>
+                      <dd className="text-right text-[14px] font-medium text-ink">{s.v}</dd>
                     </div>
                   ))}
                 </dl>

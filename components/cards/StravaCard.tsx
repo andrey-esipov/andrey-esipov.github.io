@@ -1,10 +1,14 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Map } from 'pigeon-maps'
 import { Activity, MountainSnow, Plus, Minus } from 'lucide-react'
 import { fitBoundsForRoute, MapPolylineOverlay } from '../visuals/MapPolylineOverlay'
 import latest from '../../public/data/strava-latest.json'
+import { LiveDot } from './live/LiveDot'
+import { useElementSize } from './live/useElementSize'
+import { mapFilterFor } from './live/mapSkin'
+import { useTheme } from '@/components/ThemeProvider'
 
 type StravaActivity = {
   name: string
@@ -42,6 +46,16 @@ function formatElevation(m: number): string {
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
+/** Relative recency. `fresh` gates the live dot so we never imply freshness we
+ *  don't have: a ride from three weeks ago gets a plain date, not a pulse. */
+function relRide(iso: string): { label: string; fresh: boolean } {
+  const days = Math.floor((Date.now() - new Date(iso).getTime()) / 86_400_000)
+  if (Number.isNaN(days)) return { label: '', fresh: false }
+  if (days <= 0) return { label: 'Today', fresh: true }
+  if (days === 1) return { label: 'Yesterday', fresh: true }
+  if (days < 14) return { label: `${days} days ago`, fresh: true }
+  return { label: formatDate(iso), fresh: false }
+}
 function isStale(iso: string): boolean {
   const d = new Date(iso).getTime()
   const days = (Date.now() - d) / (1000 * 60 * 60 * 24)
@@ -61,62 +75,65 @@ const cardClass =
 export function StravaCard() {
   const a = latest as StravaActivity
   const stale = !a?.start_date_local || isStale(a.start_date_local)
+  const { theme } = useTheme()
 
-  // Track the live container size so the polyline overlay can render
-  // at exactly the same pixel dimensions the map sees, and so the
-  // initial fit picks a zoom that matches the actual tile.
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [size, setSize] = useState(FALLBACK_VIEWPORT)
-  const [userMoved, setUserMoved] = useState(false)
+  // Track the live container size so the map is re-told its pixel dimensions
+  // when the grid recomposes (pigeon-maps only re-measures on window resize),
+  // and so the polyline overlay and the initial fit match the real tile size.
+  const [containerRef, size] = useElementSize<HTMLDivElement>(FALLBACK_VIEWPORT)
   const [center, setCenter] = useState<[number, number] | null>(null)
-  const [zoom, setZoom] = useState<number>(12)
-
-  useEffect(() => {
-    if (!containerRef.current) return
-    const ro = new ResizeObserver(([entry]) => {
-      const w = Math.round(entry.contentRect.width)
-      const h = Math.round(entry.contentRect.height)
-      if (w > 0 && h > 0) setSize({ w, h })
-    })
-    ro.observe(containerRef.current)
-    return () => ro.disconnect()
-  }, [])
+  const [zoom, setZoom] = useState<number | null>(null)
 
   const initialFit = useMemo(() => {
     if (stale || !a.summary_polyline) return null
     return fitBoundsForRoute(a.summary_polyline, size, FIT_PADDING)
   }, [a.summary_polyline, size, stale])
 
-  // Snap to the freshly-computed fit whenever the container resizes
-  // and the user hasn't manually panned/zoomed.
+  // Reframe to the route whenever the container resizes. `initialFit` is
+  // recomputed from `size`, so this fires on mount and every time the grid
+  // recomposes the cell, keeping the ride centred instead of drifting.
   useEffect(() => {
-    if (!initialFit || userMoved) return
+    if (!initialFit) return
     setCenter(initialFit.center)
     setZoom(initialFit.zoom)
-  }, [initialFit, userMoved])
+  }, [initialFit])
 
-  if (stale || !a.summary_polyline || !initialFit || !center) {
+  if (stale || !a.summary_polyline || !initialFit) {
+    const lastSeen =
+      a?.start_date_local && !Number.isNaN(new Date(a.start_date_local).getTime())
+        ? formatDate(a.start_date_local)
+        : null
     return (
       <div className={`${cardClass} p-4`} data-category="activity">
         <div className="flex h-full flex-col">
           <h2 className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
-            Out and about
+            Latest ride
           </h2>
           <h3 className="mt-1 font-serif text-[18px] leading-tight tracking-tight-card text-ink">
-            Lacing up.
+            No ride this week.
           </h3>
+          <p className="mt-auto text-body-sm text-ink-soft">
+            {lastSeen ? `Last one logged ${lastSeen}.` : 'Back on the bike soon.'}
+          </p>
         </div>
       </div>
     )
   }
 
+  const rel = relRide(a.start_date_local)
+
   return (
     <div ref={containerRef} className={cardClass} data-category="activity">
-      <div className="absolute inset-0 map-warmth">
+      <div
+        className="absolute inset-0 transition-[filter] duration-[260ms] ease-smooth"
+        style={{ filter: mapFilterFor(theme) }}
+      >
         <Map
           provider={tileProvider}
-          center={center}
-          zoom={zoom}
+          center={center ?? initialFit.center}
+          zoom={zoom ?? initialFit.zoom}
+          width={size.w}
+          height={size.h}
           minZoom={MIN_ZOOM}
           maxZoom={MAX_ZOOM}
           attribution={false}
@@ -126,7 +143,6 @@ export function StravaCard() {
           onBoundsChanged={({ center: c, zoom: z }) => {
             setCenter([c[0], c[1]])
             setZoom(z)
-            setUserMoved(true)
           }}
         />
       </div>
@@ -136,18 +152,21 @@ export function StravaCard() {
       <div className="pointer-events-none absolute inset-0">
         <MapPolylineOverlay
           encoded={a.summary_polyline}
-          center={center}
-          zoom={zoom}
+          center={center ?? initialFit.center}
+          zoom={zoom ?? initialFit.zoom}
           width={size.w}
           height={size.h}
           className="h-full w-full"
         />
       </div>
 
-      {/* Top-left eyebrow chip */}
-      <h2 className="pointer-events-none absolute left-3 top-3 z-20 rounded-full border border-hairline bg-surface px-2 py-0.5 text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating">
-        Out and about
-      </h2>
+      {/* Top-left chip — live dot when the ride is genuinely recent */}
+      <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-2 py-0.5 shadow-floating">
+        {rel.fresh && <LiveDot />}
+        <h2 className="text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+          Latest ride
+        </h2>
+      </div>
 
       {/* Top-right activity badge */}
       <span className="pointer-events-none absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-2 py-0.5 text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating">
@@ -159,7 +178,7 @@ export function StravaCard() {
       <div className="absolute right-3 top-12 z-20 flex flex-col gap-1">
         <button
           type="button"
-          onClick={() => setZoom((z) => Math.min(z + 1, MAX_ZOOM))}
+          onClick={() => setZoom((z) => Math.min((z ?? initialFit.zoom) + 1, MAX_ZOOM))}
           aria-label="Zoom in"
           className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 hover:bg-surface-2"
         >
@@ -167,7 +186,7 @@ export function StravaCard() {
         </button>
         <button
           type="button"
-          onClick={() => setZoom((z) => Math.max(z - 1, MIN_ZOOM))}
+          onClick={() => setZoom((z) => Math.max((z ?? initialFit.zoom) - 1, MIN_ZOOM))}
           aria-label="Zoom out"
           className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 hover:bg-surface-2"
         >
@@ -178,7 +197,6 @@ export function StravaCard() {
           onClick={() => {
             setCenter(initialFit.center)
             setZoom(initialFit.zoom)
-            setUserMoved(false)
           }}
           aria-label="Recenter on route"
           className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-[8px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
@@ -187,24 +205,27 @@ export function StravaCard() {
         </button>
       </div>
 
-      {/* Bottom stats chip — activity name + inline stats */}
+      {/* Bottom stats chip — activity name, recency, and inline stats */}
       <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 rounded-xl border border-hairline bg-surface px-3 py-2 shadow-floating">
-        <p className="line-clamp-1 font-serif text-[13px] leading-none tracking-tight-card text-ink">
-          {a.name}
-        </p>
-        <div className="mt-1.5 flex items-baseline justify-between gap-2 text-[10px] text-ink-soft">
-          <span className="font-serif text-[12px] leading-none text-ink">
+        <div className="flex items-baseline justify-between gap-2">
+          <p className="line-clamp-1 font-serif text-body leading-none tracking-tight-card text-ink">
+            {a.name}
+          </p>
+          <span className="shrink-0 text-[11.5px] font-medium leading-none text-ink-soft">
+            {rel.label}
+          </span>
+        </div>
+        <div className="mt-1.5 flex items-center gap-2 text-[11.5px] text-ink-soft">
+          <span className="font-serif text-body-sm leading-none tabular-nums text-ink">
             {formatDistance(a.distance_m)}
           </span>
-          <span className="text-ink-soft/40" aria-hidden>·</span>
-          <span>{formatPace(a.distance_m, a.moving_time_s)}</span>
-          <span className="text-ink-soft/40" aria-hidden>·</span>
+          <span className="h-0.5 w-0.5 shrink-0 rounded-full bg-ink-soft" aria-hidden />
+          <span className="tabular-nums">{formatPace(a.distance_m, a.moving_time_s)}</span>
+          <span className="h-0.5 w-0.5 shrink-0 rounded-full bg-ink-soft" aria-hidden />
           <span className="inline-flex items-center gap-0.5">
             <MountainSnow className="h-2.5 w-2.5" strokeWidth={2.4} />
-            {formatElevation(a.total_elevation_gain_m)}
+            <span className="tabular-nums">{formatElevation(a.total_elevation_gain_m)}</span>
           </span>
-          <span className="text-ink-soft/40" aria-hidden>·</span>
-          <span>{formatDate(a.start_date_local)}</span>
         </div>
       </div>
     </div>

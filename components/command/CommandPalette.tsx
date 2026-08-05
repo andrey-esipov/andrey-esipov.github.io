@@ -173,7 +173,7 @@ export function CommandPalette() {
               aria-autocomplete="list"
               autoFocus
               placeholder="Search pages, themes, links…"
-              className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-soft"
+              className="w-full bg-transparent text-base text-ink placeholder:text-ink-soft"
               style={{ outline: 'none' }}
             />
           </div>
