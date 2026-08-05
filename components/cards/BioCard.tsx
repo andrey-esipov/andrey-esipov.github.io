@@ -85,7 +85,12 @@ export function BioCard() {
           rotateY: hovering ? rotateY : 0,
           transformStyle: 'preserve-3d',
         }}
-        className="relative flex h-full items-center gap-5 p-6 md:gap-6 md:p-7 lg:gap-7 lg:p-8"
+        /* Padding scale: every standard tile is p-5 (20px). The hero is the one
+           deliberate exception, stepping 24px → 32px. It carries roughly three
+           times the area of a standard tile, and holding it at 20px would read
+           as cramped rather than as consistent. Two documented steps, not drift:
+           `tile` = 20, `hero` = 24/32. Nothing else may introduce a third. */
+        className="relative flex h-full items-center gap-5 p-6 md:gap-6 lg:gap-7 lg:p-8"
       >
         {/* Portrait — framed, click to wave, with a live day-phase badge */}
         <div

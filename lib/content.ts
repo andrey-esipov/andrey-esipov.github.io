@@ -85,7 +85,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: 'Personal · iOS',
     tagline: 'Tennis feedback from an iPhone on the fence.',
     blurb:
-      'Point an iPhone at the court. Rallo reads each swing on-device and gives you one adjustment to drill.',
+      'Rallo is a tennis coach for iPhone, still in the build. It will read each swing on-device and hand back one adjustment to drill.',
     href: '/rallo',
     tags: ['SwiftUI', 'On-device pose', 'Solo build'],
     tone: 'butter',

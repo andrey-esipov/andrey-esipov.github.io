@@ -10,13 +10,13 @@ import { ScanOverlay } from '@/components/detail/ScanOverlay'
 import { Reveal } from '@/components/motion/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Rallo · An on-device tennis coach for iOS',
+  title: 'Rallo · Tennis feedback from an iPhone on the fence',
   description:
-    'Rallo is a tennis coach for iPhone that reads your swing on-device and gives you one adjustment to work on.',
+    'Rallo is a tennis coach for iPhone, still in the build. It will read your swing on-device and give you one adjustment to work on.',
   openGraph: {
     title: 'Rallo · Tennis feedback from an iPhone on the fence',
     description:
-      'On-device pose estimation in a native SwiftUI app. Point your phone at the court and get one adjustment to work on.',
+      'In progress: a native SwiftUI app with on-device pose estimation and one adjustment per practice session.',
     url: 'https://andrey-esipov.github.io/rallo',
     images: ['/rallo-today.jpg'],
   },
@@ -32,15 +32,15 @@ const READS = [
 const PRINCIPLES = [
   {
     title: 'One thing per session.',
-    body: 'Rallo picks one adjustment and asks you to drill it.',
+    body: 'Each practice session centers on one adjustment.',
   },
   {
     title: 'Court-quiet UX.',
-    body: 'Feedback is short enough to check between points. Then you get back to playing.',
+    body: 'Feedback stays short enough to check between points. Then you get back to playing.',
   },
   {
     title: 'It talks like a coach.',
-    body: 'Each cue is specific to your swing and short enough to use on the next ball.',
+    body: 'Each cue covers one swing issue and is short enough to use on the next ball.',
   },
 ]
 
@@ -49,9 +49,9 @@ export default function RalloPage() {
     <ProjectDetail
       projectId="rallo"
       intro={[
-        'Point an iPhone at the court and play. Rallo reads the swing and gives you one adjustment to work on.',
+        'Rallo is in progress. I am building it to read each swing on-device and return one adjustment per practice session.',
         'I built it because I rarely have a coach or camera operator with me on a weekend court. Film alone still leaves me figuring out what to change.',
-        'It is a solo SwiftUI build. Pose estimation runs on the phone. I am still building it and opening the private beta slowly.',
+        'It is a solo SwiftUI build. Processing stays on the phone. I am opening the private beta slowly.',
       ]}
       hero={
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
@@ -110,7 +110,7 @@ export default function RalloPage() {
             <figure className="mx-auto w-full max-w-[280px]">
               <DeviceFrame
                 src="/rallo-stats.jpg"
-                alt="Rallo stats: weekly training load of 78, on-court days, strokes, and one-fix lands"
+                alt="Rallo stats screen with a weekly training-load bar chart"
                 width={680}
                 height={1478}
                 sizes="(min-width: 768px) 280px, 70vw"
@@ -125,15 +125,15 @@ export default function RalloPage() {
             <Reveal>
               <SectionHeading
                 eyebrow="The read"
-                title="What Rallo reads from a session."
-                lead="Rallo tracks each swing on the phone. After the session, it summarizes the work while the footage stays on the device."
+                title="The session read."
+                lead="The design keeps swing analysis on the phone. The current app summarizes training after each session."
               />
             </Reveal>
             <Reveal delay={80}>
               <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
                 {[
                   ['Training load', 'A weekly view of how much work you put in.'],
-                  ['One-fix lands', 'How often the adjustment you are drilling shows up.'],
+                  ['One-fix lands', 'How often the adjustment shows up.'],
                   ['On-court days', 'Days you practiced this week.'],
                 ].map(([term, desc]) => (
                   <div key={term} className="flex items-baseline gap-4 py-3.5">
@@ -154,8 +154,8 @@ export default function RalloPage() {
         <Reveal>
           <SectionHeading
             eyebrow="How it is built"
-            title="The rules I use while building."
-            lead="These constraints keep the product focused on coaching."
+            title="The rules I hold myself to."
+            lead="I check every new feature against these."
           />
         </Reveal>
         <ol className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
