@@ -106,10 +106,10 @@ export function BioCard() {
             className="relative block overflow-hidden rounded-full shadow-card outline-none ring-1 ring-hairline focus-visible:ring-2 focus-visible:ring-accent"
           >
             <Image
-              src={PERSON.avatar}
+              src={PERSON.avatarDisplay}
               alt={`${PERSON.firstName}, illustrated portrait`}
-              width={736}
-              height={736}
+              width={320}
+              height={320}
               priority
               className={`h-[76px] w-[76px] object-cover object-top md:h-[92px] md:w-[92px] lg:h-[104px] lg:w-[104px] ${
                 waving ? 'wave-once' : ''

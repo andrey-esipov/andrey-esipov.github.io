@@ -1,9 +1,9 @@
 /**
  * Single source of truth for every fact on this site.
  *
- * All three layout variants (v1 / v2 / v3) and the bento cards read from here,
- * so copy stays consistent and nothing gets invented in one place and not
- * another. If a fact is wrong, fix it here once.
+ * The bento cards and the project detail pages all read from here, so copy
+ * stays consistent and nothing gets invented in one place and not another.
+ * If a fact is wrong, fix it here once.
  */
 
 export const PERSON = {
@@ -16,7 +16,15 @@ export const PERSON = {
   location: 'Nashville, TN',
   timezone: 'America/Chicago',
   email: 'andrey.esipov@outlook.com',
+  /**
+   * `avatar` is the canonical asset for crawlers (JSON-LD, social cards) —
+   * PNG, because some scrapers still choke on WebP. `avatarDisplay` is what
+   * the page actually paints: the same portrait cropped square and encoded
+   * at 320px, which is 2x the largest box it ever renders in. The PNG is
+   * 736x908 and 575 KB; this is 7 KB.
+   */
   avatar: '/avatar.png',
+  avatarDisplay: '/avatar.webp',
 
   /** One line, used in heroes and social cards. */
   headline: 'I build software that quietly carries a lot of weight.',
@@ -130,10 +138,10 @@ export const HOT_TAKES: ReadonlyArray<string> = [
 ] as const
 
 export const NOW = {
-  updated: 'Apr 2026',
+  updated: 'Aug 2026',
   building: 'Rallo + Droplet',
-  reading: 'Designing Data-Intensive Apps',
-  listening: 'Bonobo · Black Sands',
+  reading: 'Building a Reasoning Model from Scratch',
+  listening: 'The Queen',
 } as const
 
 export const NEWSLETTER = {
