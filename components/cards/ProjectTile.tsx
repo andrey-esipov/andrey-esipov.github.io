@@ -64,7 +64,7 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
       data-category="projects"
-      aria-label={`${name} — ${tagline}`}
+      aria-label={`${name}. ${tagline}`}
       className={[
         'group relative block h-full overflow-hidden rounded-card border border-hairline/60 [perspective:1100px]',
         TONE_BG[tone],
@@ -86,7 +86,7 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
 
         {/* Status chip, seated slightly in front of the surface */}
         <span
-          className="absolute right-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-hairline/70 bg-surface px-2.5 py-1 text-[11px] font-semibold uppercase tracking-eyebrow text-ink shadow-pill"
+          className="absolute right-4 top-4 z-30 inline-flex items-center h-[26px] gap-1.5 rounded-full border border-hairline/70 bg-surface px-2.5 text-[11px] font-semibold uppercase tracking-eyebrow text-ink shadow-pill"
           style={{ transform: 'translateZ(34px)' }}
         >
           <span className="relative inline-flex h-1.5 w-1.5">
@@ -151,7 +151,7 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-hairline/70 bg-surface px-2 py-0.5 text-[12px] font-medium text-ink-soft"
+                className="inline-flex h-[26px] items-center rounded-full border border-hairline/70 bg-surface px-2.5 text-[11px] font-medium text-ink-soft"
               >
                 {tag}
               </li>

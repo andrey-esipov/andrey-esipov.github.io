@@ -37,7 +37,6 @@ export function NowCard() {
       density="compact"
       instrument
       className="min-h-[188px]"
-      contentClassName="pb-4"
     >
       <CardHeader as="h2" eyebrow="Now" />
 
@@ -47,7 +46,7 @@ export function NowCard() {
           <div key={label} className="min-w-0">
             <div className="flex items-center gap-1.5">
               <Icon className="h-3 w-3 shrink-0 text-accent-ink" strokeWidth={2.4} aria-hidden="true" />
-              <span className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+              <span className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
                 {label}
               </span>
             </div>

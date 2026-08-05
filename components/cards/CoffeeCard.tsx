@@ -79,13 +79,13 @@ export function CoffeeCard() {
       onClick={tap}
       data-category="about"
       aria-label={`Espresso, ${count} so far today. Tap to brew another.`}
-      className={`theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface-2 px-5 pb-4 pt-4 text-left md:min-h-[190px] ${TILE_REST} ${TILE_INSTRUMENT} ${FOCUS_RING} active:translate-y-0`}
+      className={`theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface-2 p-5 text-left md:min-h-[190px] ${TILE_REST} ${TILE_INSTRUMENT} ${FOCUS_RING} active:translate-y-0`}
     >
       <header className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
         <h2 className="whitespace-nowrap text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">
           Espresso
         </h2>
-        <p className="whitespace-nowrap text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent-ink">
+        <p className="whitespace-nowrap text-eyebrow font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent-ink">
           tap to brew &rarr;
         </p>
       </header>
@@ -165,7 +165,7 @@ export function CoffeeCard() {
         >
           {count}
         </motion.span>
-        <span className="text-[10px] uppercase tracking-eyebrow text-ink-soft">today</span>
+        <span className="text-eyebrow font-medium uppercase tracking-eyebrow text-ink-soft">today</span>
       </div>
     </button>
   )

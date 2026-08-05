@@ -22,9 +22,20 @@ type PillToggleProps<T extends string> = {
   className?: string
 }
 
+/**
+ * Heights are chosen so the *track* lands on the 44px nav rhythm, not the
+ * segment. The track adds p-1 (4px top + 4px bottom) plus its own 1px border
+ * top and bottom, so it is 10px taller than the segment: a 34px segment yields
+ * a 44px control that lines up with the wordmark, the search trigger and
+ * Contact. `lg` is for the mobile dock, where the segment itself is the touch
+ * target and has to clear 44 on its own.
+ *
+ * Text is 13px across the nav row so the filter labels match the search
+ * trigger and Contact rather than sitting a size larger inside a shorter box.
+ */
 const SIZES = {
-  sm: { pad: 'px-3', minH: 'min-h-[36px]', text: 'text-[13px]' },
-  md: { pad: 'px-4', minH: 'min-h-[40px]', text: 'text-sm' },
+  sm: { pad: 'px-3', minH: 'min-h-[34px]', text: 'text-[13px]' },
+  md: { pad: 'px-4', minH: 'min-h-[34px]', text: 'text-[13px]' },
   lg: { pad: 'px-4', minH: 'min-h-[44px]', text: 'text-[15px]' },
 } as const
 
@@ -114,6 +125,11 @@ export function PillToggle<T extends string>({
             onKeyDown={(event) => handleKeyDown(event, index)}
             className={[
               'relative inline-flex items-center justify-center gap-2 rounded-full font-medium',
+              // The visible segment is 34px so the p-1 track lands on 44px, but
+              // the segment is the thing you tap. A transparent pseudo-element
+              // grows the hit area back to the 44px minimum without changing
+              // the optical height of the control.
+              "before:absolute before:inset-x-0 before:-inset-y-[5px] before:content-['']",
               'transition-colors duration-200 ease-smooth',
               FOCUS_RING_SURFACE,
               s.pad,

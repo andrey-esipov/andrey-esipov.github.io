@@ -51,7 +51,7 @@ export function ThemeCard() {
   return (
     <div
       data-category="meta"
-      className={`theme-transition group relative flex h-full min-h-[150px] flex-col gap-3 overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 pb-4 pt-4 ${TILE_REST} ${TILE_INSTRUMENT}`}
+      className={`theme-transition group relative flex h-full min-h-[150px] flex-col gap-3 overflow-hidden rounded-card border border-hairline/60 bg-surface p-5 ${TILE_REST} ${TILE_INSTRUMENT}`}
     >
       <h2 className="text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">Theme</h2>
 
@@ -158,7 +158,7 @@ export function ThemeCard() {
           </AnimatePresence>
 
           {local.ready && (
-            <span className="flex items-center gap-1.5 whitespace-nowrap text-[10px] font-medium uppercase tracking-eyebrow tabular-nums text-ink-soft">
+            <span className="flex items-center gap-1.5 whitespace-nowrap text-eyebrow font-medium uppercase tracking-eyebrow tabular-nums text-ink-soft">
               <span className="relative flex h-1.5 w-1.5">
                 {auto && !reduced && (
                   <span className="pulse-soft absolute inline-flex h-full w-full rounded-full bg-accent" />

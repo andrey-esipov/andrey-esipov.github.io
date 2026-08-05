@@ -21,7 +21,6 @@ export function EducationCard() {
       density="compact"
       instrument
       className="min-h-[188px]"
-      contentClassName="pb-4"
     >
       <CardHeader
         as="h2"

@@ -153,7 +153,7 @@ export function BioCard() {
 
           {/* Where to find me — 44px targets, not an afterthought */}
           <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+            <span className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
               Find me
             </span>
             <div className="flex items-center gap-1.5">

@@ -166,7 +166,7 @@ export function CardHeader({ eyebrow, aside, className = '', as: Eyebrow = 'span
         <span />
       )}
       {aside ? (
-        <span className="whitespace-nowrap text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft">
+        <span className="whitespace-nowrap text-eyebrow font-medium uppercase tracking-eyebrow text-ink-soft">
           {aside}
         </span>
       ) : null}

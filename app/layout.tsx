@@ -7,7 +7,7 @@ import { PERSON, SOCIALS, CREDENTIALS } from '@/lib/content'
 import './globals.css'
 
 const SITE_URL = 'https://andrey-esipov.github.io'
-const TITLE = `${PERSON.fullName} — ${PERSON.role} at ${PERSON.company}`
+const TITLE = `${PERSON.fullName} · ${PERSON.role} at ${PERSON.company}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         type: 'image/png',
-        alt: `${PERSON.fullName} — ${PERSON.role}, ${PERSON.company}`,
+        alt: `${PERSON.fullName} · ${PERSON.role}, ${PERSON.company}`,
       },
     ],
   },

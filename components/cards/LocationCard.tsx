@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Map, Marker } from 'pigeon-maps'
-import { Plus, Minus } from 'lucide-react'
+import { Plus, Minus, LocateFixed } from 'lucide-react'
 import { useLocalTime } from '@/components/motion/useLocalTime'
 import { useTheme } from '@/components/ThemeProvider'
 import { LiveDot } from './live/LiveDot'
@@ -89,7 +89,7 @@ export function LocationCard() {
       {/* Floating label chip — top-left. Carries the live local time so the
           card reads as a real place with a real clock, not a static pin. */}
       <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-xl border border-hairline bg-surface px-3 py-2 shadow-floating">
-        <p className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+        <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
           Based in
         </p>
         <h2 className="mt-0.5 font-serif text-[16px] leading-[1.05] tracking-tight-card text-ink md:text-[17px]">
@@ -107,21 +107,12 @@ export function LocationCard() {
         </div>
       </div>
 
-      {/* Recenter pill — top-right */}
-      <div className="absolute right-3 top-3 z-20">
-        <button
-          type="button"
-          onClick={recenter}
-          aria-label="Recenter on Nashville"
-          className={`relative rounded-full border border-hairline bg-surface px-2.5 py-1 text-[12px] font-medium text-ink-soft shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 hover:text-ink ${FOCUS_RING_SURFACE}`}
-        >
-          Recenter
-        </button>
-      </div>
+      {/* Recenter now lives in the zoom cluster, matching the ride map. */}
 
-      {/* Zoom controls — bottom-right. The visible pill stays small so it
-          does not crowd the map, but `before:-inset-2` grows the hit area to
-          44px, which is what a thumb actually needs. */}
+      {/* Zoom + recenter — bottom-right. Same control cluster as the ride map:
+          three 28px circles. The visible pill stays small so it does not crowd
+          the map, but `before:-inset-2` grows the hit area to the 44px a thumb
+          actually needs. */}
       <div className="absolute bottom-3 right-3 z-20 flex flex-col gap-1">
         <button
           type="button"
@@ -139,11 +130,19 @@ export function LocationCard() {
         >
           <Minus className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
+        <button
+          type="button"
+          onClick={recenter}
+          aria-label="Recenter on Nashville"
+          className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink-soft shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 hover:text-ink ${FOCUS_RING_SURFACE}`}
+        >
+          <LocateFixed className="h-3.5 w-3.5" strokeWidth={2.4} />
+        </button>
       </div>
 
       {/* Attribution is a licence requirement, so it has to be legible: an
           opaque chip rather than bare text floating over unpredictable tiles. */}
-      <p className="pointer-events-none absolute bottom-2 left-2 z-20 rounded-full bg-surface px-1.5 py-px text-[10px] leading-tight text-ink">
+      <p className="pointer-events-none absolute bottom-2 left-2 z-20 inline-flex h-[20px] items-center rounded-full bg-surface px-2 text-[10px] leading-none text-ink">
         © OpenStreetMap
       </p>
     </div>

@@ -21,13 +21,13 @@ const TEAL = '#0E7C86'
 const TEAL_TEXT = 'light-dark(#0A5A63, #5BC5D1)'
 
 export const metadata: Metadata = {
-  title: 'Droplet · Weather-aware sprinkler control — Andrey Esipov',
+  title: 'Droplet · Sprinkler control that checks the weather',
   description:
-    'Droplet is an open-source layer on top of a Rain Bird controller. It waters the amount your yard actually needs using free weather data, and shows the savings back in real dollars, with no extra hardware.',
+    'Droplet is an open-source Expo app for a Rain Bird LNK controller. It sets watering from local weather.',
   openGraph: {
-    title: 'Droplet · Your sprinklers, but they read the weather',
+    title: 'Droplet · Sprinkler control that checks the weather',
     description:
-      'A weather-aware replacement for the Rain Bird app that proves its savings in real dollars.',
+      'An open-source Rain Bird app that adjusts watering to local weather.',
     url: 'https://andrey-esipov.github.io/droplet',
     images: ['/droplet-dashboard.jpg'],
   },
@@ -54,21 +54,21 @@ const FLOW = [
   {
     src: '/droplet-savings.jpg',
     alt: 'Droplet savings: real dollars, right-sized to the weather',
-    step: 'The proof',
-    caption: 'The savings, back in real dollars.',
+    step: 'Cost',
+    caption: 'Check what the season is running you.',
   },
 ]
 
 const MODES = [
   {
     eyebrow: 'Local mode',
-    title: 'Just the app, no extra hardware.',
-    body: 'On your home WiFi it talks straight to the controller: manual control, schedules, and sensor-free savings estimates.',
+    title: 'The app connects directly.',
+    body: 'At home, the app talks to the controller over WiFi. You can run zones and edit schedules.',
   },
   {
     eyebrow: 'Smart mode',
     title: 'An always-on bridge for hands-off watering.',
-    body: 'Add a small service on a Mac, Pi, or NAS for weather-based watering while you are away, plus history, notifications, remote access, and a chat assistant.',
+    body: 'Run an always-on bridge on a Mac, Pi, or NAS. It handles weather-based watering while you are away and makes the controller reachable remotely.',
   },
 ]
 
@@ -77,15 +77,15 @@ export default function DropletPage() {
     <ProjectDetail
       projectId="droplet"
       intro={[
-        'Droplet is the sprinkler app I am building to replace Rain Bird’s flaky official one. Its whole job is to water the right amount and cut your water bill, then show the savings back to you in real dollars.',
-        'It leans on free, accurate weather and evapotranspiration data to apply only what your yard needs, and estimates usage and cost with no extra hardware. No flow meters, no catch-cups buried in the lawn.',
-        'Run it local-only on your home WiFi, or add an always-on bridge for weather-based watering while you are away. Open-source, and in active development.',
+        'Droplet is the sprinkler app I wanted after fighting with Rain Bird’s official one. I am building it in Expo to control my LNK controller and set watering from local weather.',
+        'The current app covers setup, weekly status, zone controls, and schedules.',
+        'At home, the app connects directly over WiFi. For weather-based watering while I am away, I run an always-on bridge. The project is open source and still in active development.',
       ]}
       hero={
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <HeroHeading
             projectId="droplet"
-            tagline="Your sprinklers, but they read the weather."
+            tagline="Sprinkler control that checks the weather."
             dotColor={TEAL}
             tags={[{ label: 'Rain Bird LNK' }, { label: 'Expo / React Native' }, { label: 'Open source' }]}
             specs={[
@@ -138,8 +138,8 @@ export default function DropletPage() {
         <Reveal>
           <SectionHeading
             eyebrow="The flow"
-            title="Set it up, forget it, see what it saved."
-            lead="Three screens that carry the whole product: a schedule tuned to the weather, a daily read, and the dollars behind it."
+            title="Set the schedule. Check the week."
+            lead="Onboarding builds the first weather-adjusted schedule. The dashboard shows the current week, and the savings screen shows the monthly cost."
           />
         </Reveal>
         <ol className="mt-9 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
@@ -173,23 +173,22 @@ export default function DropletPage() {
               <div>
                 <div className="flex items-center gap-3">
                   <DropletGlyph className="h-9 w-9" />
-                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">No sensors</p>
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">Water cost</p>
                 </div>
                 <h2 className="mt-4 font-serif text-display-sm tracking-tight-display text-ink">
-                  Savings you can see, not guess.
+                  See the cost in dollars.
                 </h2>
                 <p className="mt-4 max-w-[52ch] text-body text-ink-soft">
-                  Droplet works out your water use and cost from your setup and local weather,
-                  turning &ldquo;am I overwatering?&rdquo; into a number in dollars.
+                  Droplet estimates water use from your controller setup and local weather, then adds cost using local rates.
                 </p>
               </div>
               <div className="rounded-card border border-hairline bg-surface-2 p-8">
                 <div className="flex items-center justify-between">
                   <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
-                    Healthier watering
+                    Monthly difference
                   </p>
                   <span className="inline-flex items-center rounded-full border border-hairline bg-surface px-2.5 py-1 text-body-sm font-medium text-ink-soft">
-                    Estimated
+                    Estimate
                   </span>
                 </div>
                 <div className="mt-4 flex items-end gap-2">
@@ -202,7 +201,7 @@ export default function DropletPage() {
                   <span className="pb-2 text-body-sm text-ink-soft">/ mo</span>
                 </div>
                 <p className="mt-4 text-body-sm text-ink-soft">
-                  Weather-adjusted, from your setup and local rates.
+                  Local rates vary.
                 </p>
               </div>
             </div>

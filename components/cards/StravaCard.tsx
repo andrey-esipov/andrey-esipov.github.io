@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { Map } from 'pigeon-maps'
-import { Activity, MountainSnow, Plus, Minus } from 'lucide-react'
+import { Activity, MountainSnow, Plus, Minus, LocateFixed } from 'lucide-react'
 import { fitBoundsForRoute, MapPolylineOverlay } from '../visuals/MapPolylineOverlay'
 import latest from '../../public/data/strava-latest.json'
 import { LiveDot } from './live/LiveDot'
@@ -106,11 +106,11 @@ export function StravaCard() {
         ? formatDate(a.start_date_local)
         : null
     return (
-      <div className={`${cardClass} p-4`} data-category="activity">
+      <div className={`${cardClass} p-5`} data-category="activity">
         <div className="flex h-full flex-col">
-          <h2 className="text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+          <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
             Latest ride
-          </h2>
+          </p>
           <h3 className="mt-1 font-serif text-[18px] leading-tight tracking-tight-card text-ink">
             No ride this week.
           </h3>
@@ -163,15 +163,15 @@ export function StravaCard() {
       </div>
 
       {/* Top-left chip — live dot when the ride is genuinely recent */}
-      <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-2 py-0.5 shadow-floating">
+      <div className="pointer-events-none absolute left-3 top-3 z-20 inline-flex items-center h-[20px] gap-1.5 rounded-full border border-hairline bg-surface px-2 shadow-floating">
         {rel.fresh && <LiveDot />}
-        <h2 className="text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft">
+        <h2 className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
           Latest ride
         </h2>
       </div>
 
       {/* Top-right activity badge */}
-      <span className="pointer-events-none absolute right-3 top-3 z-20 inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-2 py-0.5 text-[9px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating">
+      <span className="pointer-events-none absolute right-3 top-3 z-20 inline-flex items-center h-[20px] gap-1 rounded-full border border-hairline bg-surface px-2 text-eyebrow uppercase tracking-eyebrow text-ink-soft shadow-floating">
         <Activity className="h-2.5 w-2.5" strokeWidth={2.4} />
         {a.type}
       </span>
@@ -182,17 +182,17 @@ export function StravaCard() {
           type="button"
           onClick={() => setZoom((z) => Math.min((z ?? initialFit.zoom) + 1, MAX_ZOOM))}
           aria-label="Zoom in"
-          className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
+          className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
         >
-          <Plus className="h-3 w-3" strokeWidth={2.4} />
+          <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
         <button
           type="button"
           onClick={() => setZoom((z) => Math.max((z ?? initialFit.zoom) - 1, MIN_ZOOM))}
           aria-label="Zoom out"
-          className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
+          className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
         >
-          <Minus className="h-3 w-3" strokeWidth={2.4} />
+          <Minus className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
         <button
           type="button"
@@ -201,9 +201,9 @@ export function StravaCard() {
             setZoom(initialFit.zoom)
           }}
           aria-label="Recenter on route"
-          className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-[8px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 hover:text-ink ${FOCUS_RING_SURFACE}`}
+          className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink-soft shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 hover:text-ink ${FOCUS_RING_SURFACE}`}
         >
-          ⌖
+          <LocateFixed className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
       </div>
 

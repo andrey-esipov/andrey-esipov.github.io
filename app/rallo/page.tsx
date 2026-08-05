@@ -10,13 +10,13 @@ import { ScanOverlay } from '@/components/detail/ScanOverlay'
 import { Reveal } from '@/components/motion/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Rallo · An on-device tennis coach for iOS — Andrey Esipov',
+  title: 'Rallo · An on-device tennis coach for iOS',
   description:
-    'Rallo is an on-device tennis coach for iPhone. Point your phone at the court and it reads your stance, contact point, and follow-through, then tells you the one thing to change next.',
+    'Rallo is a tennis coach for iPhone that reads your swing on-device and gives you one adjustment to work on.',
   openGraph: {
-    title: 'Rallo · A tennis coach that watches your swing',
+    title: 'Rallo · Tennis feedback from an iPhone on the fence',
     description:
-      'On-device pose estimation in a native SwiftUI app. Point your phone at the court and get the one fix that matters.',
+      'On-device pose estimation in a native SwiftUI app. Point your phone at the court and get one adjustment to work on.',
     url: 'https://andrey-esipov.github.io/rallo',
     images: ['/rallo-today.jpg'],
   },
@@ -32,15 +32,15 @@ const READS = [
 const PRINCIPLES = [
   {
     title: 'One thing per session.',
-    body: 'Not ten flaws. Rallo picks the highest-leverage adjustment and asks you to drill that.',
+    body: 'Rallo picks one adjustment and asks you to drill it.',
   },
   {
     title: 'Court-quiet UX.',
-    body: 'Glanceable feedback between points. No reading, no menus, no fiddling while you play.',
+    body: 'Feedback is short enough to check between points. Then you get back to playing.',
   },
   {
-    title: 'Coach voice, not chat.',
-    body: 'Short, specific, encouraging. A cue you can act on, not a wall of text.',
+    title: 'It talks like a coach.',
+    body: 'Each cue is specific to your swing and short enough to use on the next ball.',
   },
 ]
 
@@ -49,15 +49,15 @@ export default function RalloPage() {
     <ProjectDetail
       projectId="rallo"
       intro={[
-        'Rallo is a tennis coach in your pocket. Point your phone at the court and it watches your stance, contact point, and follow-through, then tells you the one thing to change next.',
-        'It is the side project I keep coming back to. Tennis is precise enough that small adjustments compound, and recreational players almost never get film, let alone film with feedback. Rallo is what I wish I had on every weekend court.',
-        'Native SwiftUI, on-device pose estimation, and a coach that turns the read into a single drill. Opening slowly to a wider beta as it gets sharper.',
+        'Point an iPhone at the court and play. Rallo reads the swing and gives you one adjustment to work on.',
+        'I built it because I rarely have a coach or camera operator with me on a weekend court. Film alone still leaves me figuring out what to change.',
+        'It is a solo SwiftUI build. Pose estimation runs on the phone. I am still building it and opening the private beta slowly.',
       ]}
       hero={
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <HeroHeading
             projectId="rallo"
-            tagline="A tennis coach that watches your swing."
+            tagline="Tennis feedback from an iPhone on the fence."
             tags={[{ label: 'SwiftUI' }, { label: 'On-device pose' }, { label: 'Solo build' }, { label: 'Private beta' }]}
             specs={[
               { k: 'Platform', v: 'iOS' },
@@ -116,7 +116,7 @@ export default function RalloPage() {
                 sizes="(min-width: 768px) 280px, 70vw"
               />
               <figcaption className="mt-4 text-center text-body-sm text-ink-soft">
-                What a session hands back. These numbers are the output, not the footage.
+                A session ends with a short training summary.
               </figcaption>
             </figure>
           </Reveal>
@@ -125,16 +125,16 @@ export default function RalloPage() {
             <Reveal>
               <SectionHeading
                 eyebrow="The read"
-                title="What it watches, what it hands back."
-                lead="Point the phone at the court and Rallo tracks your swing on-device, nothing leaving the phone. It turns the afternoon into a short read instead of raw film."
+                title="What Rallo reads from a session."
+                lead="Rallo tracks each swing on the phone. After the session, it summarizes the work while the footage stays on the device."
               />
             </Reveal>
             <Reveal delay={80}>
               <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
                 {[
-                  ['Training load', 'One number for effort across the week, up or down.'],
-                  ['One-fix lands', 'How often your working adjustment actually shows up.'],
-                  ['On-court days', 'Consistency, without a spreadsheet.'],
+                  ['Training load', 'A weekly view of how much work you put in.'],
+                  ['One-fix lands', 'How often the adjustment you are drilling shows up.'],
+                  ['On-court days', 'Days you practiced this week.'],
                 ].map(([term, desc]) => (
                   <div key={term} className="flex items-baseline gap-4 py-3.5">
                     <dt className="w-36 shrink-0 font-serif text-[17px] tracking-tight-card text-ink">
@@ -154,8 +154,8 @@ export default function RalloPage() {
         <Reveal>
           <SectionHeading
             eyebrow="How it is built"
-            title="Three rules I will not break."
-            lead="The constraints that keep Rallo feeling like a coach instead of a dashboard."
+            title="The rules I use while building."
+            lead="These constraints keep the product focused on coaching."
           />
         </Reveal>
         <ol className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">

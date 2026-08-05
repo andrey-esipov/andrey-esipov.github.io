@@ -53,7 +53,7 @@ const config: Config = {
        * no matter which layout wins.
        */
       fontSize: {
-        eyebrow: ['10px', { lineHeight: '1', letterSpacing: '0.08em' }],
+        eyebrow: ['10px', { lineHeight: '1', letterSpacing: '0.08em', fontWeight: '600' }],
         /*
          * Bento tiles tempt you into 12px body copy because it always fits.
          * It also makes the site unreadable to anyone over forty. These three

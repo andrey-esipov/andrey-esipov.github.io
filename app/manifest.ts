@@ -3,7 +3,7 @@ import { PERSON } from '@/lib/content'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${PERSON.fullName} — ${PERSON.role}`,
+    name: `${PERSON.fullName} · ${PERSON.role}`,
     short_name: PERSON.firstName,
     description: PERSON.intro,
     start_url: '/',

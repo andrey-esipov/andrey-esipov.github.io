@@ -12,13 +12,13 @@ import { CyclingWord } from '@/components/detail/CyclingWord'
 import { Reveal } from '@/components/motion/Reveal'
 
 export const metadata: Metadata = {
-  title: 'OneDrive · Principal PM at Microsoft — Andrey Esipov',
+  title: 'OneDrive · Principal PM at Microsoft',
   description:
-    'Principal product manager on the OneDrive Sync team at Microsoft: the file engine that keeps documents, photos, and videos moving between device and cloud across Windows, macOS, iOS, Android, and the web.',
+    'Principal product manager on the OneDrive Sync team at Microsoft. I work on the engine that keeps files current between a device and the cloud.',
   openGraph: {
     title: 'OneDrive · Principal PM at Microsoft',
     description:
-      'The sync engine behind OneDrive on Windows, macOS, iOS, Android, and the web.',
+      'The OneDrive engine that keeps files current between a device and the cloud.',
     url: 'https://andrey-esipov.github.io/work',
     images: ['/onedrive-hero-blog.jpg'],
   },
@@ -27,15 +27,15 @@ export const metadata: Metadata = {
 const FRAMING = [
   {
     term: 'The problem',
-    body: 'Keep every file current in two places at once, the device in your hand and the cloud, for hundreds of millions of people across Windows, macOS, iOS, Android, and the web.',
+    body: 'Keep the copy on your device current with the copy in the cloud. The system has to do it quietly for hundreds of millions of people.',
   },
   {
     term: 'Why it is hard',
-    body: 'Different operating systems, unreliable networks, and the same file changed in two places. Sync has to reconcile all of it and stay correct, because the moment it loses a file people stop trusting it.',
+    body: 'Networks drop. Operating systems handle files differently. Two devices can change the same file before either reconnects. Sync has to reconcile that without losing the user’s work.',
   },
   {
     term: 'What I own',
-    body: 'The product strategy, the specs behind the engine, and the cross-team coordination to ship file experiences inside Windows, Microsoft 365, and a growing set of AI-powered products.',
+    body: 'I set product direction for the sync engine and write the specs. Most of the job is getting decisions made across teams before the code ships into Microsoft products. That includes AI-powered products.',
   },
 ]
 
@@ -44,15 +44,15 @@ export default function WorkPage() {
     <ProjectDetail
       projectId="work"
       intro={[
-        'I am a principal product manager on the OneDrive Sync team. We build the file engine that runs on Windows, macOS, iOS, Android, and the web, keeping documents, photos, and videos moving between local devices and the cloud.',
-        'My work spans product strategy, the specs behind it, and the cross-team coordination it takes to ship file experiences inside Windows, Microsoft 365, and a growing surface of AI-powered products.',
-        'The hard part is not the demo. It is making sync trustworthy for hundreds of millions of people who never think about it, on every platform they own, every day.',
+        'I am a principal product manager on OneDrive Sync at Microsoft. The engine keeps files current between the device in your hand and the cloud, on every platform people actually work on.',
+        'I spend most of my time turning messy system behavior into a product decision an engineering team can build. I write the spec and force the tradeoffs before engineering starts.',
+        'A good sync feature is boring once it ships. Getting there means surviving dropped networks and conflicting edits across operating systems.',
       ]}
       hero={
         <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <HeroHeading
             projectId="work"
-            tagline="Files at the scale of a billion devices."
+            tagline="Keeping files current between device and cloud."
             tags={[
               { label: 'onedrive.com', href: 'https://onedrive.com', external: true },
               { label: 'Principal PM' },
@@ -124,7 +124,7 @@ export default function WorkPage() {
           <SectionHeading
             eyebrow="The work"
             title="What a principal PM on sync owns."
-            lead="OneDrive is easy to demo and hard to run. The case study is in the parts nobody sees."
+            lead="Most of the work happens below the UI. Here is the part I own."
           />
         </Reveal>
         <dl className="mt-9 border-t border-hairline">
@@ -146,8 +146,8 @@ export default function WorkPage() {
         <Reveal>
           <SectionHeading
             eyebrow="The surface"
-            title="One drive, everywhere you work."
-            lead="The same files, reachable from the browser and the phone in your pocket."
+            title="The same files on web and mobile."
+            lead="Your files are available in the browser and on your phone."
           />
         </Reveal>
 
@@ -195,7 +195,7 @@ export default function WorkPage() {
             items={[
               { value: 'Principal PM', label: 'Role on the OneDrive Sync team' },
               { value: '5', label: 'Platforms it runs on, from Windows to web' },
-              { value: 'Device + cloud', label: 'Files in both places, always current' },
+              { value: 'Device + cloud', label: 'Files in both places, kept current' },
               { value: 'Microsoft 365', label: 'Where the work ships' },
             ]}
           />

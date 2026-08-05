@@ -37,7 +37,7 @@ export function HotTakesCard() {
         if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) }
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) }
       }}
-      className={`theme-transition group relative flex h-full min-h-[140px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-4 md:min-h-[190px] md:p-5 ${TILE_REST} ${TILE_INSTRUMENT}`}
+      className={`theme-transition group relative flex h-full min-h-[140px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-5 md:min-h-[190px] ${TILE_REST} ${TILE_INSTRUMENT}`}
     >
       {/* Oversized serif quote mark, nudging with each take */}
       <motion.span

@@ -42,7 +42,7 @@ export function NewsletterCard() {
 
       <div className="relative z-10 flex w-full items-center justify-between">
         <span className="text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">Newsletter</span>
-        <span className="text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent-ink">
+        <span className="text-eyebrow font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent-ink">
           read &rarr;
         </span>
       </div>
