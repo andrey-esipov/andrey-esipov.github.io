@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { NEWSLETTER } from '@/lib/content'
 import { usePointerDepth, useDepthLayer } from '../motion/usePointerDepth'
+import { FOCUS_RING, TILE_LINK, TILE_REST } from '../ui/interaction'
 
 /**
  * Newsletter tile for "hands on". Click anywhere opens Substack. The wordmark
@@ -26,7 +27,7 @@ export function NewsletterCard() {
       aria-label={`${NEWSLETTER.name}, Andrey's newsletter`}
       onMouseEnter={() => setDrawKey((k) => k + 1)}
       {...depth.bind}
-      className="perspective-container theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-5 text-left shadow-card transition-[transform,box-shadow] duration-[240ms] ease-smooth hover:-translate-y-1 hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:min-h-[190px]"
+      className={`perspective-container theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-5 text-left md:min-h-[190px] ${TILE_REST} ${TILE_LINK} ${FOCUS_RING}`}
     >
       {/* Faint ruled paper, parallaxing behind the wordmark */}
       <motion.div
@@ -41,7 +42,7 @@ export function NewsletterCard() {
 
       <div className="relative z-10 flex w-full items-center justify-between">
         <span className="text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">Newsletter</span>
-        <span className="text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent">
+        <span className="text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent-ink">
           read &rarr;
         </span>
       </div>
@@ -56,14 +57,14 @@ export function NewsletterCard() {
             style={{ fontSize: 'clamp(38px, 4.6vw, 54px)' }}
           >
             {NEWSLETTER.name}
-            <span className="text-accent">.</span>
+            <span className="text-accent-ink">.</span>
           </h2>
 
           {/* Signature stroke, drawing under the name */}
           <svg
             viewBox="0 0 120 12"
             preserveAspectRatio="none"
-            className="mt-1 h-2.5 w-[86%] text-accent"
+            className="mt-1 h-2.5 w-[86%] text-accent-ink"
             fill="none"
             aria-hidden="true"
           >

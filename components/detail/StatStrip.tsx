@@ -19,7 +19,7 @@ export function StatStrip({ items, className = '' }: StatStripProps) {
     >
       {items.map((item) => (
         <div key={item.label} className="flex flex-col gap-1 bg-surface p-5 md:p-6">
-          <dt className="order-2 text-[13px] leading-snug text-ink-soft">{item.label}</dt>
+          <dt className="order-2 text-body-sm text-ink-soft">{item.label}</dt>
           <dd className="order-1 font-serif text-[26px] leading-none tracking-tight-display text-ink md:text-[30px]">
             {item.value}
           </dd>

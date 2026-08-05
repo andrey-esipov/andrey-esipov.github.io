@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { ChevronLeft } from 'lucide-react'
 import { HOT_TAKES } from '@/lib/content'
+import { FOCUS_RING_SURFACE, TILE_INSTRUMENT, TILE_REST } from '../ui/interaction'
 
 const LAST = HOT_TAKES.length - 1
 
@@ -36,7 +37,7 @@ export function HotTakesCard() {
         if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) }
         if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) }
       }}
-      className="theme-transition group relative flex h-full min-h-[140px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-4 shadow-card transition-[transform,box-shadow] duration-[240ms] ease-smooth hover:-translate-y-1 hover:shadow-lifted md:min-h-[190px] md:p-5"
+      className={`theme-transition group relative flex h-full min-h-[140px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface p-4 md:min-h-[190px] md:p-5 ${TILE_REST} ${TILE_INSTRUMENT}`}
     >
       {/* Oversized serif quote mark, nudging with each take */}
       <motion.span
@@ -59,7 +60,7 @@ export function HotTakesCard() {
         type="button"
         onClick={() => go(idx + 1)}
         aria-label={`Hot take ${idx + 1} of ${HOT_TAKES.length}. Next take.`}
-        className="relative -mx-1 flex flex-1 flex-col justify-center overflow-hidden rounded-xl px-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+        className={`relative -mx-1 flex flex-1 flex-col justify-center overflow-hidden rounded-xl px-1 text-left ${FOCUS_RING_SURFACE}`}
       >
         <AnimatePresence mode="wait" initial={false} custom={dir}>
           <motion.p
@@ -82,7 +83,7 @@ export function HotTakesCard() {
           type="button"
           onClick={() => go(idx - 1)}
           aria-label="Previous take"
-          className="inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-ink-soft transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+          className={`inline-flex h-11 w-11 flex-none items-center justify-center rounded-full text-ink-soft transition-colors hover:text-accent-ink ${FOCUS_RING_SURFACE}`}
         >
           <ChevronLeft className="h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
         </button>
@@ -100,7 +101,7 @@ export function HotTakesCard() {
               <motion.span
                 animate={{ width: i === idx ? 18 : 6, opacity: i === idx ? 1 : 0.4 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                className="block h-1.5 rounded-full bg-accent group-hover/dot:opacity-80 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-accent/60"
+                className="block h-1.5 rounded-full bg-accent group-hover/dot:opacity-80 group-focus-visible/dot:opacity-100 group-focus-visible/dot:ring-2 group-focus-visible/dot:ring-accent-ink group-focus-visible/dot:ring-offset-2 group-focus-visible/dot:ring-offset-surface"
               />
             </button>
           ))}

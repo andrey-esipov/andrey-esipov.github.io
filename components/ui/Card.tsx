@@ -2,6 +2,7 @@
 
 import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { FOCUS_RING, TILE_INSTRUMENT, TILE_LINK, TILE_REST } from './interaction'
 
 export type CardTone =
   | 'surface'
@@ -37,6 +38,12 @@ type CardProps = HTMLAttributes<HTMLDivElement> & {
   href?: string
   external?: boolean
   interactive?: boolean
+  /**
+   * Non-navigating tile that should still acknowledge the pointer (a map, a
+   * counter, a static list). Gets the instrument attention state instead of the
+   * link lift. Ignored when `href` is set — a link always lifts like a link.
+   */
+  instrument?: boolean
   ariaLabel?: string
   /** Absolutely-positioned layer painted behind the content (art, maps, glow). */
   media?: ReactNode
@@ -61,6 +68,7 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
     href,
     external,
     interactive,
+    instrument,
     ariaLabel,
     media,
     arrow,
@@ -71,16 +79,21 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(function Card(
   },
   ref,
 ) {
-  const isInteractive = interactive ?? Boolean(href)
   const showArrow = arrow ?? Boolean(href)
+
+  // One family, two attention archetypes: a link lifts to invite a click; an
+  // instrument merely acknowledges the pointer. See ui/interaction.ts.
+  const attention = href
+    ? `${TILE_LINK} ${FOCUS_RING}`
+    : instrument || interactive
+      ? TILE_INSTRUMENT
+      : ''
 
   const shell = [
     TONE_BG[tone],
-    'group relative flex h-full flex-col overflow-hidden rounded-card border border-hairline/60 shadow-card',
-    'transition-[transform,box-shadow,background-color,border-color] duration-[240ms] ease-smooth theme-transition',
-    isInteractive
-      ? 'hover:-translate-y-1 hover:shadow-lifted focus-visible:-translate-y-1 focus-visible:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg'
-      : '',
+    'group relative flex h-full flex-col overflow-hidden rounded-card border border-hairline/60 theme-transition',
+    TILE_REST,
+    attention,
     span,
     className,
   ]

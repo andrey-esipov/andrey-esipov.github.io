@@ -17,8 +17,8 @@ export function RalloCard() {
         <>
           <div className="absolute -bottom-6 -left-8 h-48 w-48 rounded-full bg-accent/30 blur-3xl" />
 
-          <DepthLayer depth={depth} depthPx={18} lift={9} className="absolute left-[2%] top-[6%] w-[58%]">
-            <div className="rotate-[-8deg] transition-transform duration-700 ease-smooth group-hover:-translate-y-1 group-hover:rotate-[-6deg]">
+          <DepthLayer depth={depth} depthPx={18} lift={9} className="absolute left-[1%] top-[9%] w-[55%]">
+            <div className="rotate-[-7deg] transition-transform duration-700 ease-smooth group-hover:-translate-y-1 group-hover:rotate-[-5deg]">
               <Image
                 src="/rallo-stats.jpg"
                 alt=""
@@ -30,7 +30,7 @@ export function RalloCard() {
             </div>
           </DepthLayer>
 
-          <DepthLayer depth={depth} depthPx={36} lift={22} className="absolute left-[36%] top-[1%] w-[62%]">
+          <DepthLayer depth={depth} depthPx={36} lift={22} className="absolute left-[39%] top-[6%] w-[60%]">
             <div className="rotate-[6deg] transition-transform duration-700 ease-smooth group-hover:-translate-y-1.5 group-hover:rotate-[3deg]">
               <div className="float-y">
                 <Image

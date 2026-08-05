@@ -18,7 +18,7 @@ export function NextProject({ currentId }: NextProjectProps) {
   return (
     <Link
       href={next.href}
-      className="group block rounded-card border border-hairline bg-surface p-7 shadow-card transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:p-9"
+      className="group block rounded-card border border-hairline bg-surface p-7 shadow-card transition-all duration-300 ease-smooth hover:-translate-y-1 hover:shadow-card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg md:p-9"
     >
       <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
         Next · {next.kind}
@@ -28,7 +28,7 @@ export function NextProject({ currentId }: NextProjectProps) {
           <p className="font-serif text-display-sm tracking-tight-display text-ink">
             {next.name}
           </p>
-          <p className="mt-1 max-w-[42ch] text-[15px] leading-snug text-ink-soft md:text-base">
+          <p className="mt-1 max-w-[42ch] text-body text-ink-soft">
             {next.tagline}
           </p>
         </div>

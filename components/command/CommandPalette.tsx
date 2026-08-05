@@ -223,7 +223,7 @@ export function CommandPalette() {
                           {command.hint ? (
                             <span className="text-[11px] font-medium text-ink-soft">{command.hint}</span>
                           ) : null}
-                          {command.isActive ? <Check className="h-4 w-4 text-accent" strokeWidth={2.5} /> : null}
+                          {command.isActive ? <Check className="h-4 w-4 text-accent-ink" strokeWidth={2.5} /> : null}
                           {selected ? (
                             <CornerDownLeft className="h-3.5 w-3.5 text-ink-soft" strokeWidth={2.25} />
                           ) : null}

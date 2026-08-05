@@ -4,6 +4,7 @@ import { CommandTrigger } from '@/components/command/CommandTrigger'
 import { MobileFilterDock } from '@/components/nav/MobileFilterDock'
 import { PERSON } from '@/lib/content'
 import { PillToggle } from './ui/PillToggle'
+import { FOCUS_RING } from './ui/interaction'
 
 export type Filter = 'all' | 'about' | 'projects' | 'activity'
 
@@ -31,12 +32,12 @@ export function TopNav({ filter, onFilterChange }: TopNavProps) {
           <a
             href="/"
             aria-label={`${PERSON.fullName}, home`}
-            className="group -ml-1 inline-flex min-h-[44px] items-center rounded-full px-1 font-serif text-[27px] leading-none tracking-tight-display focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className={`group -ml-1 inline-flex min-h-[44px] items-center rounded-full px-1 font-serif text-[27px] leading-none tracking-tight-display ${FOCUS_RING}`}
           >
             <span className="text-ink">andrey</span>
             <span
               aria-hidden
-              className="text-accent transition-transform duration-300 ease-smooth group-hover:translate-x-0.5"
+              className="text-accent-ink transition-transform duration-300 ease-smooth group-hover:translate-x-0.5"
             >
               .
             </span>
@@ -61,7 +62,7 @@ export function TopNav({ filter, onFilterChange }: TopNavProps) {
           </div>
           <a
             href={`mailto:${PERSON.email}`}
-            className="inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-surface/85 px-4 text-[13px] font-medium text-ink shadow-pill backdrop-blur-md transition-colors duration-200 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+            className={`inline-flex min-h-[44px] items-center rounded-full border border-hairline bg-surface/85 px-4 text-[13px] font-medium text-ink shadow-pill backdrop-blur-md transition-colors duration-200 hover:bg-surface ${FOCUS_RING}`}
           >
             Contact
           </a>

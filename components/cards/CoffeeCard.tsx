@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion'
+import { FOCUS_RING, TILE_INSTRUMENT, TILE_REST } from '../ui/interaction'
 
 const STORE_KEY = 'andrey-espresso'
 
@@ -78,13 +79,13 @@ export function CoffeeCard() {
       onClick={tap}
       data-category="about"
       aria-label={`Espresso, ${count} so far today. Tap to brew another.`}
-      className="theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface-2 px-5 pb-4 pt-4 text-left shadow-card transition-[transform,box-shadow] duration-[240ms] ease-smooth hover:-translate-y-1 hover:shadow-lifted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:translate-y-0 md:min-h-[190px]"
+      className={`theme-transition group relative flex h-full min-h-[150px] w-full flex-col overflow-hidden rounded-card border border-hairline/60 bg-surface-2 px-5 pb-4 pt-4 text-left md:min-h-[190px] ${TILE_REST} ${TILE_INSTRUMENT} ${FOCUS_RING} active:translate-y-0`}
     >
       <header className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-0.5">
         <h2 className="whitespace-nowrap text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">
           Espresso
         </h2>
-        <p className="whitespace-nowrap text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent">
+        <p className="whitespace-nowrap text-[10px] font-medium uppercase tracking-eyebrow text-ink-soft transition-colors group-hover:text-accent-ink">
           tap to brew &rarr;
         </p>
       </header>

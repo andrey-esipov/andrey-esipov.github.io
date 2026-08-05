@@ -8,6 +8,7 @@ import { useTheme } from '@/components/ThemeProvider'
 import { LiveDot } from './live/LiveDot'
 import { useElementSize } from './live/useElementSize'
 import { mapFilterFor } from './live/mapSkin'
+import { FOCUS_RING_SURFACE, TILE_INSTRUMENT } from '@/components/ui/interaction'
 
 const NASHVILLE: [number, number] = [36.1627, -86.7816]
 const MIN_ZOOM = 4
@@ -56,7 +57,7 @@ export function LocationCard() {
     <div
       ref={containerRef}
       data-category="activity"
-      className="group relative h-full overflow-hidden rounded-card border border-hairline/60 bg-blush shadow-card transition-[transform,box-shadow,background-color,border-color] duration-[260ms] ease-smooth theme-transition"
+      className={`group relative h-full overflow-hidden rounded-card border border-hairline/60 bg-blush shadow-card transition-[transform,box-shadow,background-color,border-color] duration-[260ms] ease-smooth theme-transition ${TILE_INSTRUMENT}`}
     >
       <div
         className="absolute inset-0 transition-[filter] duration-[260ms] ease-smooth"
@@ -112,19 +113,21 @@ export function LocationCard() {
           type="button"
           onClick={recenter}
           aria-label="Recenter on Nashville"
-          className="rounded-full border border-hairline bg-surface px-2.5 py-1 text-[11.5px] font-medium text-ink-soft shadow-floating transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
+          className={`relative rounded-full border border-hairline bg-surface px-2.5 py-1 text-[12px] font-medium text-ink-soft shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 hover:text-ink ${FOCUS_RING_SURFACE}`}
         >
           Recenter
         </button>
       </div>
 
-      {/* Zoom controls — bottom-right */}
+      {/* Zoom controls — bottom-right. The visible pill stays small so it
+          does not crowd the map, but `before:-inset-2` grows the hit area to
+          44px, which is what a thumb actually needs. */}
       <div className="absolute bottom-3 right-3 z-20 flex flex-col gap-1">
         <button
           type="button"
           onClick={() => setZoom((z) => Math.min(z + 1, MAX_ZOOM))}
           aria-label="Zoom in"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 hover:bg-surface-2"
+          className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
         >
           <Plus className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
@@ -132,13 +135,15 @@ export function LocationCard() {
           type="button"
           onClick={() => setZoom((z) => Math.max(z - 1, MIN_ZOOM))}
           aria-label="Zoom out"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 hover:bg-surface-2"
+          className={`relative inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
         >
           <Minus className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
       </div>
 
-      <p className="pointer-events-none absolute bottom-1.5 left-2.5 z-20 text-[8px] text-ink-soft">
+      {/* Attribution is a licence requirement, so it has to be legible: an
+          opaque chip rather than bare text floating over unpredictable tiles. */}
+      <p className="pointer-events-none absolute bottom-2 left-2 z-20 rounded-full bg-surface px-1.5 py-px text-[10px] leading-tight text-ink">
         © OpenStreetMap
       </p>
     </div>

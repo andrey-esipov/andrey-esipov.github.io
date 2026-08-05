@@ -17,7 +17,7 @@ export function SectionHeading({ eyebrow, title, lead, className = '' }: Section
       <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">{eyebrow}</p>
       <h2 className="mt-3 font-serif text-display-sm tracking-tight-display text-ink">{title}</h2>
       {lead ? (
-        <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-ink-soft md:text-base">
+        <p className="mt-4 max-w-[54ch] text-body text-ink-soft">
           {lead}
         </p>
       ) : null}

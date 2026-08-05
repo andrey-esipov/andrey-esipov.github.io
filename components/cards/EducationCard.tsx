@@ -19,6 +19,7 @@ export function EducationCard() {
       category="about"
       tone="surface"
       density="compact"
+      instrument
       className="min-h-[188px]"
       contentClassName="pb-4"
     >
@@ -26,7 +27,7 @@ export function EducationCard() {
         as="h2"
         eyebrow="Education"
         aside={
-          <span className="inline-flex items-center gap-1.5 text-accent">
+          <span className="inline-flex items-center gap-1.5 text-accent-ink">
             <span className="relative inline-flex h-1.5 w-1.5" aria-hidden="true">
               <span className="absolute inset-0 rounded-full bg-accent/60 pulse-soft" />
               <span className="relative inline-block h-1.5 w-1.5 rounded-full bg-accent" />
@@ -51,7 +52,7 @@ export function EducationCard() {
                 </span>
                 <span
                   className={`shrink-0 text-body-sm font-semibold tabular-nums tracking-tight-card ${
-                    c.current ? 'text-accent' : 'text-ink-soft'
+                    c.current ? 'text-accent-ink' : 'text-ink-soft'
                   }`}
                 >
                   {c.year}

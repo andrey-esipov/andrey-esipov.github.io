@@ -9,6 +9,7 @@ import { LiveDot } from './live/LiveDot'
 import { useElementSize } from './live/useElementSize'
 import { mapFilterFor } from './live/mapSkin'
 import { useTheme } from '@/components/ThemeProvider'
+import { FOCUS_RING_SURFACE, TILE_INSTRUMENT } from '@/components/ui/interaction'
 
 type StravaActivity = {
   name: string
@@ -70,7 +71,8 @@ function tileProvider(x: number, y: number, z: number): string {
 }
 
 const cardClass =
-  'relative h-full overflow-hidden rounded-card border border-hairline/60 bg-sage shadow-card transition-[transform,box-shadow,background-color,border-color] duration-[260ms] ease-smooth theme-transition'
+  'group relative h-full overflow-hidden rounded-card border border-hairline/60 bg-sage shadow-card transition-[transform,box-shadow,background-color,border-color] duration-[260ms] ease-smooth theme-transition ' +
+  TILE_INSTRUMENT
 
 export function StravaCard() {
   const a = latest as StravaActivity
@@ -180,7 +182,7 @@ export function StravaCard() {
           type="button"
           onClick={() => setZoom((z) => Math.min((z ?? initialFit.zoom) + 1, MAX_ZOOM))}
           aria-label="Zoom in"
-          className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 hover:bg-surface-2"
+          className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
         >
           <Plus className="h-3 w-3" strokeWidth={2.4} />
         </button>
@@ -188,7 +190,7 @@ export function StravaCard() {
           type="button"
           onClick={() => setZoom((z) => Math.max((z ?? initialFit.zoom) - 1, MIN_ZOOM))}
           aria-label="Zoom out"
-          className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 hover:bg-surface-2"
+          className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-ink shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
         >
           <Minus className="h-3 w-3" strokeWidth={2.4} />
         </button>
@@ -199,7 +201,7 @@ export function StravaCard() {
             setZoom(initialFit.zoom)
           }}
           aria-label="Recenter on route"
-          className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-[8px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating transition-colors duration-200 hover:bg-surface-2 hover:text-ink"
+          className={`relative inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-surface text-[8px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-floating transition-colors duration-200 before:absolute before:-inset-2 before:content-[''] hover:bg-surface-2 hover:text-ink ${FOCUS_RING_SURFACE}`}
         >
           ⌖
         </button>

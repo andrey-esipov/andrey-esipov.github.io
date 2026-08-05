@@ -7,6 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 import { Linkedin, Github, Mail, Sunrise, Sun, Sunset, Moon } from 'lucide-react'
 import { PERSON, SOCIALS } from '@/lib/content'
 import { useLocalTime, type DayPhase } from '@/components/motion/useLocalTime'
+import { FOCUS_RING_SURFACE, TILE_INSTRUMENT, TILE_REST } from '@/components/ui/interaction'
 
 function XIcon({ className = '' }: { className?: string }) {
   return (
@@ -69,7 +70,7 @@ export function BioCard() {
   return (
     <div
       data-category="bio"
-      className="theme-transition perspective-container relative h-full overflow-hidden rounded-card border border-hairline/60 bg-surface shadow-card transition-[background-color,border-color] duration-[260ms] ease-smooth"
+      className={`theme-transition perspective-container group relative h-full overflow-hidden rounded-card border border-hairline/60 bg-surface ${TILE_REST} ${TILE_INSTRUMENT}`}
     >
       {/* Warm corner glow */}
       <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-butter/40 blur-3xl" />
@@ -103,7 +104,7 @@ export function BioCard() {
             onClick={triggerWave}
             aria-label="Wave hello"
             title="Wave hello"
-            className="relative block overflow-hidden rounded-full shadow-card outline-none ring-1 ring-hairline focus-visible:ring-2 focus-visible:ring-accent"
+            className="relative block overflow-hidden rounded-full shadow-card outline-none ring-1 ring-hairline focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
           >
             <Image
               src={PERSON.avatarDisplay}
@@ -123,7 +124,7 @@ export function BioCard() {
           {ready && (
             <span
               title={`Nashville, ${phaseLabel}`}
-              className="absolute -bottom-1 -right-1 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-accent shadow-floating"
+              className="absolute -bottom-1 -right-1 z-10 inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline bg-surface text-accent-ink shadow-floating"
             >
               <span className="absolute inset-0 rounded-full bg-accent/25 animate-breathe" />
               <PhaseIcon className="relative h-3.5 w-3.5" />
@@ -140,7 +141,7 @@ export function BioCard() {
           }}
         >
           <h1 className="font-serif text-[24px] leading-[1.12] tracking-tight-display text-ink md:text-[27px] lg:text-[30px]">
-            I&rsquo;m <span className="italic text-accent">{PERSON.firstName}</span>
+            I&rsquo;m <span className="italic text-accent-ink">{PERSON.firstName}</span>
             <span className="text-ink-soft">, {PERSON.role.toLowerCase()} at </span>
             <span className="text-ink">{PERSON.company}</span>
             <span className="text-ink-soft">.</span>
@@ -167,7 +168,7 @@ export function BioCard() {
                     rel={external ? 'noopener noreferrer' : undefined}
                     aria-label={label}
                     title={label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface-2 text-ink-soft transition-[transform,background-color,color] duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-accent hover:text-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-hairline bg-surface-2 text-ink-soft transition-[transform,background-color,color] duration-200 ease-smooth hover:-translate-y-0.5 hover:bg-accent hover:text-on-accent ${FOCUS_RING_SURFACE}`}
                   >
                     <Icon className="h-[18px] w-[18px]" />
                   </Link>

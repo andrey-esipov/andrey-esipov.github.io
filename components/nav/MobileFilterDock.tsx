@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { Search } from 'lucide-react'
 import { useCommandPalette } from '@/components/command/CommandPaletteProvider'
 import { PillToggle } from '@/components/ui/PillToggle'
+import { FOCUS_RING_SURFACE } from '@/components/ui/interaction'
 import type { Filter } from '@/components/TopNav'
 
 type MobileFilterDockProps = {
@@ -59,7 +60,7 @@ export function MobileFilterDock({ items, value, onChange }: MobileFilterDockPro
             type="button"
             aria-label="Search and jump anywhere"
             onClick={open}
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface"
+            className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-surface-2 ${FOCUS_RING_SURFACE}`}
           >
             <Search className="h-[18px] w-[18px]" strokeWidth={2.25} />
           </button>

@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTheme, type Theme } from '../ThemeProvider'
 import { useLocalTime } from '../motion/useLocalTime'
+import { FOCUS_RING_INSET, FOCUS_RING_SURFACE, TILE_INSTRUMENT, TILE_REST } from '../ui/interaction'
 
 type Phase = {
   value: Theme
@@ -50,7 +51,7 @@ export function ThemeCard() {
   return (
     <div
       data-category="meta"
-      className="theme-transition relative flex h-full min-h-[150px] flex-col gap-3 overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 pb-4 pt-4 shadow-card"
+      className={`theme-transition group relative flex h-full min-h-[150px] flex-col gap-3 overflow-hidden rounded-card border border-hairline/60 bg-surface px-5 pb-4 pt-4 ${TILE_REST} ${TILE_INSTRUMENT}`}
     >
       <h2 className="text-eyebrow font-semibold uppercase tracking-eyebrow text-ink-soft">Theme</h2>
 
@@ -116,7 +117,7 @@ export function ThemeCard() {
             type="button"
             onClick={() => step(-1)}
             aria-label="Earlier in the day"
-            className="group/sky absolute inset-y-0 left-0 z-10 w-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/60"
+            className={`group/sky absolute inset-y-0 left-0 z-10 w-1/2 ${FOCUS_RING_INSET}`}
           >
             <ChevronLeft
               className="absolute left-1 top-1/2 h-4 w-4 -translate-y-1/2 text-ink opacity-40 transition-opacity group-hover/sky:opacity-80"
@@ -128,7 +129,7 @@ export function ThemeCard() {
             type="button"
             onClick={() => step(1)}
             aria-label="Later in the day"
-            className="group/sky absolute inset-y-0 right-0 z-10 w-1/2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent/60"
+            className={`group/sky absolute inset-y-0 right-0 z-10 w-1/2 ${FOCUS_RING_INSET}`}
           >
             <ChevronRight
               className="absolute right-1 top-1/2 h-4 w-4 -translate-y-1/2 text-ink opacity-40 transition-opacity group-hover/sky:opacity-80"
@@ -180,7 +181,7 @@ export function ThemeCard() {
                 ? `Follow Nashville's clock, where it is ${local.phaseLabel}, ${local.time}`
                 : "Follow Nashville's clock"
             }
-            className="-my-2 flex min-h-[44px] items-center gap-1 self-start whitespace-nowrap rounded-full text-body-sm font-medium text-accent underline decoration-hairline underline-offset-4 transition-colors hover:decoration-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+            className={`-my-2 flex min-h-[44px] items-center gap-1 self-start whitespace-nowrap rounded-full text-body-sm font-medium text-accent-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-accent-ink ${FOCUS_RING_SURFACE}`}
           >
             Follow Nashville
             <ChevronRight className="h-3 w-3" strokeWidth={2.6} aria-hidden="true" />

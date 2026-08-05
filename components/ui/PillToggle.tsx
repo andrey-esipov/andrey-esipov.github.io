@@ -3,6 +3,7 @@
 import type { KeyboardEvent, ReactNode } from 'react'
 import { useId, useMemo, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
+import { FOCUS_RING_SURFACE } from './interaction'
 
 type Item<T extends string> = {
   value: T
@@ -114,12 +115,12 @@ export function PillToggle<T extends string>({
             className={[
               'relative inline-flex items-center justify-center gap-2 rounded-full font-medium',
               'transition-colors duration-200 ease-smooth',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:ring-offset-surface',
+              FOCUS_RING_SURFACE,
               s.pad,
               s.minH,
               s.text,
               fill ? 'flex-1' : '',
-              active ? 'text-surface' : 'text-ink-soft hover:text-ink',
+              active ? 'text-on-accent' : 'text-ink-soft hover:text-ink',
             ].join(' ')}
           >
             {active ? (

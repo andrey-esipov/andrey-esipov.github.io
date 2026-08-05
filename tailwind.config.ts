@@ -19,6 +19,8 @@ const config: Config = {
         ink: 'rgb(var(--ink) / <alpha-value>)',
         'ink-soft': 'rgb(var(--ink-soft) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
+        'accent-ink': 'rgb(var(--accent-ink) / <alpha-value>)',
+        'on-accent': 'rgb(var(--on-accent) / <alpha-value>)',
         sage: 'rgb(var(--sage) / <alpha-value>)',
         sky: 'rgb(var(--sky) / <alpha-value>)',
         blush: 'rgb(var(--blush) / <alpha-value>)',

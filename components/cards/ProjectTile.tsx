@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { PROJECTS, type Project } from '@/lib/content'
 import { usePointerDepth, type PointerDepth } from '@/components/motion/usePointerDepth'
+import { FOCUS_RING, TILE_LINK, TILE_REST } from '@/components/ui/interaction'
 
 /** Bottom scrim that fades the artwork into the tile's own tone colour. */
 const SCRIM: Record<Project['tone'], string> = {
@@ -65,11 +66,12 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
       data-category="projects"
       aria-label={`${name} — ${tagline}`}
       className={[
-        'group relative block h-full overflow-hidden rounded-card border border-hairline/60 shadow-card [perspective:1100px]',
+        'group relative block h-full overflow-hidden rounded-card border border-hairline/60 [perspective:1100px]',
         TONE_BG[tone],
-        'transition-[transform,box-shadow,border-color] duration-[240ms] ease-smooth theme-transition',
-        'hover:-translate-y-1 hover:shadow-lifted',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg',
+        'theme-transition',
+        TILE_REST,
+        TILE_LINK,
+        FOCUS_RING,
       ].join(' ')}
     >
       {/* Tilting surface. Everything inside shares one 3D space. */}
@@ -84,7 +86,7 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
 
         {/* Status chip, seated slightly in front of the surface */}
         <span
-          className="absolute right-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-hairline/70 bg-surface/85 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-eyebrow text-ink-soft shadow-pill backdrop-blur-sm"
+          className="absolute right-4 top-4 z-30 inline-flex items-center gap-1.5 rounded-full border border-hairline/70 bg-surface px-2.5 py-1 text-[11px] font-semibold uppercase tracking-eyebrow text-ink shadow-pill"
           style={{ transform: 'translateZ(34px)' }}
         >
           <span className="relative inline-flex h-1.5 w-1.5">
@@ -124,13 +126,17 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
             </h2>
             <span
               aria-hidden="true"
-              className="mb-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-ink text-surface shadow-pill transition-[background-color,transform] duration-[320ms] ease-smooth group-hover:translate-x-0.5 group-hover:bg-accent group-focus-visible:bg-accent"
+              className="mb-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-ink text-surface shadow-pill transition-[background-color,color,transform] duration-[320ms] ease-smooth group-hover:translate-x-0.5 group-hover:bg-accent group-hover:text-on-accent group-focus-visible:bg-accent group-focus-visible:text-on-accent"
             >
               <ArrowRight className="h-4 w-4" strokeWidth={2.5} />
             </span>
           </div>
 
-          <p className="max-w-[34ch] text-body text-ink">{tagline}</p>
+          {/* Reserve two lines whether the tagline needs them or not. Without
+              this, a one-line tagline pulls its whole bottom-anchored text
+              block up by a line-height, and the eyebrows across the row stop
+              sharing a reading line. */}
+          <p className="min-h-[3em] max-w-[34ch] text-body text-ink">{tagline}</p>
 
           {/* Reward attention: one more true line, revealed on hover or focus */}
           <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-400 ease-smooth group-hover:grid-rows-[1fr] group-focus-within:grid-rows-[1fr] motion-reduce:transition-none">
@@ -145,7 +151,7 @@ export function ProjectTile({ id, media }: ProjectTileProps) {
             {tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full border border-hairline/70 bg-surface/85 px-2 py-0.5 text-[11.5px] font-medium text-ink-soft backdrop-blur-sm"
+                className="rounded-full border border-hairline/70 bg-surface px-2 py-0.5 text-[12px] font-medium text-ink-soft"
               >
                 {tag}
               </li>

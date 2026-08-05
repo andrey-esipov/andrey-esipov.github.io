@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import type { ReactNode } from 'react'
 
 type DeviceFrameProps = {
   src: string
@@ -10,6 +11,11 @@ type DeviceFrameProps = {
   sizes: string
   priority?: boolean
   className?: string
+  /**
+   * Layers positioned over the screen itself (scan lines, reticles). The screen
+   * is the positioning context, so children can use `absolute inset-0`.
+   */
+  overlay?: ReactNode
 }
 
 /**
@@ -27,12 +33,13 @@ export function DeviceFrame({
   sizes,
   priority = false,
   className = '',
+  overlay,
 }: DeviceFrameProps) {
   return (
     <div
       className={`rounded-[2.7rem] border border-hairline bg-gradient-to-b from-surface to-surface-2 p-2 shadow-floating ${className}`}
     >
-      <div className="overflow-hidden rounded-[2.25rem] border border-hairline/70 bg-surface">
+      <div className="relative overflow-hidden rounded-[2.25rem] border border-hairline/70 bg-surface">
         <Image
           src={src}
           alt={alt}
@@ -42,6 +49,7 @@ export function DeviceFrame({
           priority={priority}
           className="block h-auto w-full"
         />
+        {overlay}
       </div>
     </div>
   )

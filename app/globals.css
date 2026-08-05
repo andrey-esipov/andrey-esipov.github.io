@@ -7,6 +7,16 @@
    sunrise · day · sunset · night.
    All themes share the same token names; values shift per
    `data-theme` attribute on <html>.
+
+   Three accent tokens, because one colour cannot do three jobs:
+     --accent      the brand orange. A FILL: pills, glows, rings, the sun.
+                   Bright by design. Never safe as text on a light surface.
+     --accent-ink  the same hue pushed dark enough to pass 4.5:1 as TEXT on
+                   that theme's surface. On night the surface is already dark,
+                   so it stays equal to --accent.
+     --on-accent   what sits ON TOP of an --accent fill. Warm near-black in
+                   every theme, because --accent is a mid-to-light orange in
+                   every theme, so light-on-accent always failed.
    ========================================================= */
 
 :root,
@@ -16,7 +26,9 @@
   --surface-2: 251 247 238;
   --ink:        31  26  20;
   --ink-soft:  107  96  88;
-  --accent:    232 116  60;   /* #E8743C warm orange */
+  --accent:    232 116  60;   /* #E8743C warm orange — fill only */
+  --accent-ink:168  68  27;   /* #A8441B  5.99:1 on --surface */
+  --on-accent:  31  26  20;   /* 5.77:1 on --accent */
   --sage:      200 221 208;
   --sky:       188 211 224;
   --blush:     244 214 206;
@@ -33,7 +45,9 @@
   --surface-2: 253 238 222;
   --ink:        46  24  12;
   --ink-soft:  128  82  56;
-  --accent:    244 130  73;   /* #F48249 soft warm */
+  --accent:    244 130  73;   /* #F48249 soft warm — fill only */
+  --accent-ink:176  74  34;   /* #B04A22  5.18:1 on --surface */
+  --on-accent:  31  26  20;   /* 6.71:1 on --accent */
   --sage:      210 228 196;
   --sky:       208 200 212;   /* dawn-purple-shifted */
   --blush:     250 200 188;
@@ -50,7 +64,9 @@
   --surface-2: 255 234 207;
   --ink:        42  26  14;
   --ink-soft:  122  91  63;
-  --accent:    234  85  35;   /* #EA5523 deep red-orange */
+  --accent:    234  85  35;   /* #EA5523 deep red-orange — fill only */
+  --accent-ink:176  63  20;   /* #B03F14  5.56:1 on --surface */
+  --on-accent:  31  26  20;   /* 4.80:1 on --accent */
   --sage:      214 226 200;
   --sky:       222 200 174;
   --blush:     245 192 166;
@@ -68,6 +84,8 @@
   --ink:       244 239 230;
   --ink-soft:  196 185 170;
   --accent:    243 149  97;
+  --accent-ink:243 149  97;   /* surface is dark here — 7.66:1 already */
+  --on-accent:  31  26  20;   /* 7.66:1 on --accent */
   --sage:       63  82  70;
   --sky:        58  74  85;
   --blush:      92  63  56;
@@ -138,8 +156,10 @@ main, header, footer { position: relative; z-index: 1; }
               border-color 320ms cubic-bezier(.2, .7, .3, 1);
 }
 
+/* accent-ink, not accent: the raw fill orange only clears 3:1 on night.
+   On the three light palettes it measures 2.2-2.6:1 and the ring vanishes. */
 :focus-visible {
-  outline: 2px solid rgb(var(--accent));
+  outline: 2px solid rgb(var(--accent-ink));
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -217,6 +237,21 @@ a { color: inherit; text-decoration: none; }
 
 .map-warmth {
   filter: var(--map-filter, none);
+}
+
+/* pigeon-maps renders its own "use ⌘ + scroll to zoom" scrim, and its default
+   styling measured 1.36:1 against the tiles underneath. We cannot reach it
+   from JSX, so restyle it here to match the rest of the surface language. */
+.pigeon-overlay-warning {
+  background: rgb(var(--ink) / 0.82) !important;
+  color: rgb(var(--surface)) !important;
+  font-family: var(--font-sans), system-ui, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.005em !important;
+  border-radius: 12px !important;
+  padding: 10px 14px !important;
+  backdrop-filter: blur(3px);
 }
 
 @media (prefers-reduced-motion: reduce) {

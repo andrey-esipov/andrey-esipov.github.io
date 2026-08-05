@@ -184,7 +184,7 @@ const DraggableTile = forwardRef<HTMLDivElement, DraggableTileProps>(function Dr
           }}
           aria-label={`Rearrange ${label}. Drag it, or use the arrow keys.`}
           title="Drag, or use arrow keys"
-          className="absolute right-2.5 top-2.5 z-40 inline-flex h-9 w-9 cursor-grab items-center justify-center rounded-full border border-hairline/60 bg-surface/90 text-ink-soft opacity-0 shadow-pill backdrop-blur-md transition-opacity duration-200 ease-smooth hover:text-ink active:cursor-grabbing group-hover/drag:opacity-90 hover:!opacity-100 focus-visible:!opacity-100"
+          className="absolute right-2.5 top-2.5 z-40 inline-flex h-9 w-9 cursor-grab items-center justify-center rounded-full border border-hairline/60 bg-surface/90 text-ink-soft opacity-0 shadow-pill backdrop-blur-md transition-opacity duration-200 ease-smooth [@media(hover:none)]:opacity-50 hover:text-ink active:cursor-grabbing group-hover/drag:opacity-90 hover:!opacity-100 focus-visible:!opacity-100"
         >
           <GripVertical className="h-3.5 w-3.5" strokeWidth={2.4} />
         </button>
