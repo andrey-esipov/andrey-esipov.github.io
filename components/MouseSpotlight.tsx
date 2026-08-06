@@ -5,12 +5,17 @@ import { useEffect } from 'react'
 /**
  * Tiny client-only effect that updates --mouse-x / --mouse-y on body
  * for the soft spotlight gradient defined in globals.css. Renders nothing.
- * Disabled on touch-primary devices to avoid pointless writes.
+ *
+ * No-op on touch-primary devices (coarse pointer) and when the user prefers
+ * reduced motion, so we never do pointless per-move writes or animate a
+ * gradient for people who asked the system to keep things still. Updates are
+ * coalesced to one write per animation frame via requestAnimationFrame.
  */
 export function MouseSpotlight() {
   useEffect(() => {
     if (typeof window === 'undefined') return
     if (window.matchMedia('(pointer: coarse)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let raf = 0
     let nextX = '50%'

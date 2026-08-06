@@ -12,12 +12,15 @@ import {
   Linkedin,
   Mail,
   Moon,
+  Rss,
   Sun,
   Sunrise,
   Sunset,
   Trophy,
+  Clock,
 } from 'lucide-react'
 import { useTheme, type Theme } from '@/components/ThemeProvider'
+import { PERSON, SOCIALS } from '@/lib/content'
 
 export type CommandSection = 'Navigate' | 'Theme' | 'Connect'
 
@@ -47,7 +50,17 @@ function XIcon({ className = '' }: CommandIconProps) {
   )
 }
 
-const EMAIL = 'andrey.esipov@outlook.com'
+const EMAIL = PERSON.email
+
+/** Look up a social link from the single source of truth in lib/content. */
+function socialHref(label: string): string {
+  return SOCIALS.find((social) => social.label === label)?.href ?? '#'
+}
+
+function openExternal(href: string) {
+  if (typeof window === 'undefined') return
+  window.open(href, '_blank', 'noopener,noreferrer')
+}
 
 const THEME_COMMANDS: ReadonlyArray<{
   value: Theme
@@ -83,7 +96,7 @@ const THEME_COMMANDS: ReadonlyArray<{
 
 export function useCommands(): Command[] {
   const router = useRouter()
-  const { theme, setTheme } = useTheme()
+  const { theme, setTheme, auto, followLocalTime } = useTheme()
 
   return useMemo<Command[]>(() => {
     const navigate: Command[] = [
@@ -132,9 +145,22 @@ export function useCommands(): Command[] {
       keywords,
       Icon,
       hint: 'Theme',
-      isActive: theme === value,
+      isActive: !auto && theme === value,
       run: () => setTheme(value),
     }))
+
+    // The palette follows the real hour in Nashville unless you overrule it.
+    // Without this entry there is no way back once you have.
+    themes.unshift({
+      id: 'theme-auto',
+      section: 'Theme',
+      label: 'Follow Nashville time',
+      keywords: ['theme', 'auto', 'automatic', 'live', 'clock', 'local', 'time'],
+      Icon: Clock,
+      hint: 'Theme',
+      isActive: auto,
+      run: () => followLocalTime(),
+    })
 
     const connect: Command[] = [
       {
@@ -144,10 +170,7 @@ export function useCommands(): Command[] {
         keywords: ['social', 'profile', 'career', 'connect'],
         Icon: Linkedin,
         hint: 'Open',
-        run: () => {
-          if (typeof window === 'undefined') return
-          window.open('https://www.linkedin.com/in/andrey-esipov/', '_blank', 'noopener,noreferrer')
-        },
+        run: () => openExternal(socialHref('LinkedIn')),
       },
       {
         id: 'connect-github',
@@ -156,10 +179,7 @@ export function useCommands(): Command[] {
         keywords: ['social', 'code', 'repo', 'source'],
         Icon: Github,
         hint: 'Open',
-        run: () => {
-          if (typeof window === 'undefined') return
-          window.open('https://github.com/andrey-esipov', '_blank', 'noopener,noreferrer')
-        },
+        run: () => openExternal(socialHref('GitHub')),
       },
       {
         id: 'connect-x',
@@ -168,10 +188,16 @@ export function useCommands(): Command[] {
         keywords: ['twitter', 'social', 'posts', 'updates'],
         Icon: XIcon,
         hint: 'Open',
-        run: () => {
-          if (typeof window === 'undefined') return
-          window.open('https://x.com/andreyesipov', '_blank', 'noopener,noreferrer')
-        },
+        run: () => openExternal(socialHref('X')),
+      },
+      {
+        id: 'connect-substack',
+        section: 'Connect',
+        label: 'Substack',
+        keywords: ['newsletter', 'hands on', 'writing', 'blog', 'subscribe'],
+        Icon: Rss,
+        hint: 'Open',
+        run: () => openExternal(socialHref('Substack')),
       },
       {
         id: 'connect-email',
@@ -200,5 +226,5 @@ export function useCommands(): Command[] {
     ]
 
     return [...navigate, ...themes, ...connect]
-  }, [router, setTheme, theme])
+  }, [router, setTheme, theme, auto, followLocalTime])
 }

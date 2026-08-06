@@ -1,144 +1,238 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { ProjectDetail } from '@/components/ProjectDetail'
+import { DeviceFrame } from '@/components/detail/DeviceFrame'
+import { HeroHeading } from '@/components/detail/HeroHeading'
+import { HeroChip } from '@/components/detail/HeroChip'
+import { SectionHeading } from '@/components/detail/SectionHeading'
+import { Tilt } from '@/components/detail/Tilt'
+import { FloatLayer } from '@/components/detail/FloatLayer'
+import { RainField } from '@/components/detail/RainField'
 import { DropletGlyph } from '@/components/visuals/DropletGlyph'
+import { Reveal } from '@/components/motion/Reveal'
+
+const TEAL = '#0E7C86'
+/**
+ * Droplet's identity teal, safe as TEXT. A single teal cannot clear 4.5:1 on
+ * both the light surfaces and night's dark one, so this leans on `light-dark()`
+ * (day/sunrise/sunset are `color-scheme: light`, night is `dark`): a deep teal
+ * on light, a bright teal on dark. Keeps the colour identity the plain `TEAL`
+ * fill carries, without the contrast failure that raw teal text hit in night.
+ */
+const TEAL_TEXT = 'light-dark(#0A5A63, #5BC5D1)'
 
 export const metadata: Metadata = {
-  title: 'Droplet · water-saving control for Rain Bird sprinklers',
+  title: 'Droplet · Sprinkler control that checks the weather',
   description:
-    'Droplet: a modern, open-source replacement for the Rain Bird app that waters the right amount using free weather data, and proves the savings in real dollars.',
+    'Droplet is an open-source Expo app for a Rain Bird LNK controller. It sets watering from local weather.',
+  openGraph: {
+    title: 'Droplet · Sprinkler control that checks the weather',
+    description:
+      'An open-source Rain Bird app that adjusts watering to local weather.',
+    url: 'https://andrey-esipov.github.io/droplet',
+    images: ['/droplet-dashboard.jpg'],
+  },
 }
 
-const TILE = 'rounded-card border border-hairline/60 shadow-card overflow-hidden'
+const READS = [
+  { label: 'Reads the weather', pos: 'left-0 top-[14%]', depth: 34, lift: 64 },
+  { label: 'Skips the rain', pos: 'right-0 top-[46%]', depth: 40, lift: 72 },
+] as const
 
-function WordmarkTile() {
-  return (
-    <div className={`${TILE} bg-surface flex flex-col justify-center gap-4 p-8 md:p-10 lg:col-span-8`}>
-      <DropletGlyph className="h-12 w-12" />
-      <span className="font-serif text-[72px] leading-none tracking-tight-display text-ink md:text-[104px]">
-        Droplet<span style={{ color: '#0E7C86' }}>.</span>
-      </span>
-      <p className="max-w-[34ch] text-[15px] leading-relaxed text-ink-soft md:text-base">
-        Real dollars, right-sized to the weather. The sprinkler app that waters
-        only what your yard needs.
-      </p>
-    </div>
-  )
-}
+const FLOW = [
+  {
+    src: '/droplet-reveal.jpg',
+    alt: 'Droplet onboarding result: your water balance reads underwatering, with a recommended schedule',
+    step: 'Set up',
+    caption: 'Answer a few questions, get a weather-adjusted schedule.',
+  },
+  {
+    src: '/droplet-dashboard.jpg',
+    alt: 'Droplet home: this week’s watering is on target',
+    step: 'Every day',
+    caption: 'One glance says whether this week is on target.',
+  },
+  {
+    src: '/droplet-savings.jpg',
+    alt: 'Droplet savings: real dollars, right-sized to the weather',
+    step: 'Cost',
+    caption: 'Check what the season is running you.',
+  },
+]
 
-function GlyphTile() {
-  return (
-    <div
-      className={`${TILE} flex items-center justify-center p-10 lg:col-span-4`}
-      style={{ background: 'linear-gradient(150deg, rgb(var(--sky)) 0%, rgb(var(--sage)) 100%)' }}
-    >
-      <DropletGlyph className="h-28 w-28 drop-shadow-[0_18px_30px_rgb(var(--shadow-rgb)/0.22)]" />
-    </div>
-  )
-}
-
-function ScreenTile({ src, alt, label }: { src: string; alt: string; label: string }) {
-  return (
-    <div className={`${TILE} bg-surface-2 p-3 lg:col-span-4`}>
-      <div className="relative aspect-[3/4] overflow-hidden rounded-[1.25rem]">
-        <Image
-          src={src}
-          alt={alt}
-          fill
-          sizes="(min-width: 1024px) 360px, 100vw"
-          className="object-cover object-top"
-        />
-      </div>
-      <p className="px-1.5 pb-1 pt-3 text-[12px] font-medium tracking-tight-card text-ink-soft">{label}</p>
-    </div>
-  )
-}
-
-function ModeTile({
-  eyebrow,
-  title,
-  body,
-  tone,
-}: {
-  eyebrow: string
-  title: string
-  body: string
-  tone: 'surface-2' | 'sage'
-}) {
-  const bg = tone === 'sage' ? 'bg-sage' : 'bg-surface-2'
-  return (
-    <div className={`${TILE} ${bg} p-7 md:p-8 lg:col-span-6`}>
-      <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-ink-soft">{eyebrow}</p>
-      <h4 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-[26px]">{title}</h4>
-      <p className="mt-3 text-[14px] leading-relaxed text-ink-soft md:text-[15px]">{body}</p>
-    </div>
-  )
-}
-
-function MethodologyTile() {
-  return (
-    <div className={`${TILE} bg-surface p-7 md:p-8 lg:col-span-12`}>
-      <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-ink-soft">No sensors</p>
-          <h4 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-[26px]">
-            Savings you can see, not guess.
-          </h4>
-          <p className="mt-3 max-w-[60ch] text-[14px] leading-relaxed text-ink-soft md:text-[15px]">
-            Droplet estimates your water use and cost from your setup and local
-            weather. No flow meters, no catch-cups. It&rsquo;s an honest model,
-            labelled as an estimate, that turns &ldquo;am I overwatering?&rdquo;
-            into a number in dollars.
-          </p>
-        </div>
-        <div className="flex shrink-0 items-end gap-3">
-          <span className="font-serif text-[44px] leading-none tracking-tight-display text-ink md:text-[56px]">
-            +$2.29
-          </span>
-          <span className="pb-1 text-[13px] text-ink-soft">/ mo, weather-adjusted</span>
-        </div>
-      </div>
-    </div>
-  )
-}
+const MODES = [
+  {
+    eyebrow: 'Local mode',
+    title: 'The app connects directly.',
+    body: 'At home, the app talks to the controller over WiFi. You can run zones and edit schedules.',
+  },
+  {
+    eyebrow: 'Smart mode',
+    title: 'An always-on bridge for hands-off watering.',
+    body: 'Run an always-on bridge on a Mac, Pi, or NAS. It handles weather-based watering while you are away and makes the controller reachable remotely.',
+  },
+]
 
 export default function DropletPage() {
   return (
     <ProjectDetail
-      title="Droplet"
-      tagline="Water the right amount, and prove the savings in real dollars."
-      tags={[
-        { label: 'Rain Bird LNK' },
-        { label: 'Expo / React Native' },
-        { label: 'Open source' },
+      projectId="droplet"
+      intro={[
+        'Droplet is the sprinkler app I wanted after fighting with Rain Bird’s official one. I am building it in Expo to control my LNK controller and set watering from local weather.',
+        'The current app covers setup, weekly status, zone controls, and schedules.',
+        'At home, the app connects directly over WiFi. For weather-based watering while I am away, I run an always-on bridge. The project is open source and still in active development.',
       ]}
-      body={[
-        "Droplet is the sprinkler app I'm building to replace Rain Bird's flaky official one. Its whole job is to water the right amount and cut your water bill, then show the savings back to you in real dollars.",
-        "It leans on free, accurate weather and evapotranspiration data to apply only what your yard actually needs, and estimates usage and cost without any extra hardware. No flow meters, no catch-cups to bury in the lawn.",
-        "Run it local-only on your home WiFi, or add an always-on bridge for weather-based watering while you're away, history, notifications, and an AI assistant. Open-source, and in active development.",
-      ]}
-      showcase={
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-6 md:gap-6 lg:grid-cols-12">
-          <WordmarkTile />
-          <GlyphTile />
-          <ScreenTile src="/droplet-dashboard.jpg" alt="Droplet dashboard: this week's watering, on target" label="On-target watering, at a glance." />
-          <ScreenTile src="/droplet-reveal.jpg" alt="Droplet onboarding: your water balance result" label="A weather-adjusted schedule in a minute." />
-          <ScreenTile src="/droplet-savings.jpg" alt="Droplet savings: real dollars, right-sized to the weather" label="Savings, in real dollars." />
-          <ModeTile
-            eyebrow="Local mode"
-            title="Just the app, no extra hardware."
-            body="On your home WiFi it talks straight to your controller: manual control, schedules, and sensor-free savings estimates."
-            tone="surface-2"
+      hero={
+        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <HeroHeading
+            projectId="droplet"
+            tagline="Sprinkler control that checks the weather."
+            dotColor={TEAL}
+            tags={[{ label: 'Rain Bird LNK' }, { label: 'Expo / React Native' }, { label: 'Open source' }]}
+            specs={[
+              { k: 'Stack', v: 'Expo · React Native' },
+              { k: 'Controller', v: 'Rain Bird LNK' },
+              { k: 'License', v: 'Open source' },
+            ]}
+            className="lg:col-span-5"
           />
-          <ModeTile
-            eyebrow="Smart mode"
-            title="An always-on bridge for hands-off watering."
-            body="Add a small service on a Mac, Pi, or NAS for bulletproof weather-based watering while you're away, plus history, notifications, remote access, and an AI assistant."
-            tone="sage"
-          />
-          <MethodologyTile />
+
+          <div className="lg:col-span-7 max-md:overflow-hidden">
+            <Tilt maxTilt={6} className="relative mx-auto w-full max-w-[460px]">
+              <div className="relative">
+                <div
+                  aria-hidden
+                  className="absolute -inset-8 rounded-[3rem] blur-3xl"
+                  style={{ backgroundColor: `${TEAL}22` }}
+                />
+                <RainField className="rounded-[3rem]" />
+
+                <FloatLayer depthPx={14} lift={30} className="relative z-10 mx-auto w-[64%]">
+                  <DeviceFrame
+                    src="/droplet-dashboard.jpg"
+                    alt="Droplet home screen showing this week’s watering on target"
+                    width={680}
+                    height={1452}
+                    sizes="(min-width: 1024px) 300px, 60vw"
+                    priority
+                  />
+                </FloatLayer>
+
+                {READS.map((r) => (
+                  <FloatLayer
+                    key={r.label}
+                    depthPx={r.depth}
+                    lift={r.lift}
+                    className={`absolute z-20 hidden md:block ${r.pos}`}
+                  >
+                    <HeroChip dotColor={TEAL}>{r.label}</HeroChip>
+                  </FloatLayer>
+                ))}
+              </div>
+            </Tilt>
+          </div>
         </div>
       }
-    />
+    >
+      {/* The flow */}
+      <section className="mt-14 md:mt-20">
+        <Reveal>
+          <SectionHeading
+            eyebrow="The flow"
+            title="Set the schedule. Check the week."
+            lead="Onboarding builds the first weather-adjusted schedule. The dashboard shows the current week, and the savings screen shows the monthly cost."
+          />
+        </Reveal>
+        <ol className="mt-9 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-6">
+          {FLOW.map((s, i) => (
+            <Reveal key={s.src} delay={i * 90} variant="blur">
+              <li>
+                <div className="mx-auto w-full max-w-[240px]">
+                  <DeviceFrame
+                    src={s.src}
+                    alt={s.alt}
+                    width={680}
+                    height={1452}
+                    sizes="(min-width: 640px) 240px, 70vw"
+                  />
+                </div>
+                <p className="mt-5 text-eyebrow uppercase tracking-eyebrow" style={{ color: TEAL_TEXT }}>
+                  {String(i + 1).padStart(2, '0')} · {s.step}
+                </p>
+                <p className="mt-1.5 text-body-sm text-ink-soft">{s.caption}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+
+      {/* Savings */}
+      <section className="mt-14 md:mt-20">
+        <Reveal>
+          <div className="rounded-card border border-hairline bg-surface p-8 shadow-card md:p-12">
+            <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:items-center md:gap-14">
+              <div>
+                <div className="flex items-center gap-3">
+                  <DropletGlyph className="h-9 w-9" />
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">Water cost</p>
+                </div>
+                <h2 className="mt-4 font-serif text-display-sm tracking-tight-display text-ink">
+                  See the cost in dollars.
+                </h2>
+                <p className="mt-4 max-w-[52ch] text-body text-ink-soft">
+                  Droplet estimates water use from your controller setup and local weather, then adds cost using local rates.
+                </p>
+              </div>
+              <div className="rounded-card border border-hairline bg-surface-2 p-8">
+                <div className="flex items-center justify-between">
+                  <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft">
+                    Monthly difference
+                  </p>
+                  <span className="inline-flex items-center rounded-full border border-hairline bg-surface px-2.5 py-1 text-body-sm font-medium text-ink-soft">
+                    Estimate
+                  </span>
+                </div>
+                <div className="mt-4 flex items-end gap-2">
+                  <span
+                    className="font-serif text-[56px] leading-none tracking-tight-display md:text-[68px]"
+                    style={{ color: TEAL }}
+                  >
+                    +$2.29
+                  </span>
+                  <span className="pb-2 text-body-sm text-ink-soft">/ mo</span>
+                </div>
+                <p className="mt-4 text-body-sm text-ink-soft">
+                  Local rates vary.
+                </p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* Modes */}
+      <section className="mt-14 md:mt-20">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Two ways to run it"
+            title="Start with the app. Add the bridge when you want it."
+          />
+        </Reveal>
+        <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6">
+          {MODES.map((m, i) => (
+            <Reveal key={m.eyebrow} delay={i * 80}>
+              <div className="flex h-full flex-col rounded-card border border-hairline bg-surface p-7 shadow-card md:p-8">
+                <p className="text-eyebrow uppercase tracking-eyebrow" style={{ color: TEAL_TEXT }}>
+                  {m.eyebrow}
+                </p>
+                <h3 className="mt-3 font-serif text-[24px] leading-tight tracking-tight-card text-ink md:text-[26px]">
+                  {m.title}
+                </h3>
+                <p className="mt-3 text-body text-ink-soft">{m.body}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </ProjectDetail>
   )
 }

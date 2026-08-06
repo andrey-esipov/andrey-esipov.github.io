@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { FOCUS_RING } from './interaction'
 
 type Props = {
   label: string
@@ -36,7 +37,7 @@ export function ProjectButton({ label, href, className = '' }: Props) {
         'transition-[padding,background-color,box-shadow] duration-[420ms] ease-smooth',
         'hover:bg-accent hover:pl-3.5 hover:pr-2.5',
         'hover:shadow-[0_12px_24px_rgb(var(--shadow-rgb)/0.28)]',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 focus-visible:ring-offset-2',
+        FOCUS_RING,
         className,
       ].join(' ')}
     >

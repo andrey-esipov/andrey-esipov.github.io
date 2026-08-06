@@ -1,140 +1,179 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { ProjectDetail } from '@/components/ProjectDetail'
+import { DeviceFrame } from '@/components/detail/DeviceFrame'
+import { HeroHeading } from '@/components/detail/HeroHeading'
+import { HeroChip } from '@/components/detail/HeroChip'
+import { SectionHeading } from '@/components/detail/SectionHeading'
+import { Tilt } from '@/components/detail/Tilt'
+import { FloatLayer } from '@/components/detail/FloatLayer'
+import { ScanOverlay } from '@/components/detail/ScanOverlay'
+import { Reveal } from '@/components/motion/Reveal'
 
 export const metadata: Metadata = {
-  title: 'Rallo · AI tennis coach for iOS',
-  description: 'Rallo: an AI tennis coach for iOS that watches your swing and tells you what to fix.',
+  title: 'Rallo · Tennis feedback from an iPhone on the fence',
+  description:
+    'Rallo is a tennis coach for iPhone, still in the build. It will read your swing on-device and give you one adjustment to work on.',
+  openGraph: {
+    title: 'Rallo · Tennis feedback from an iPhone on the fence',
+    description:
+      'In progress: a native SwiftUI app with on-device pose estimation and one adjustment per practice session.',
+    url: 'https://andrey-esipov.github.io/rallo',
+    images: ['/rallo-today.jpg'],
+  },
 }
 
-const TILE = 'rounded-card border border-hairline/60 shadow-card overflow-hidden'
+/** The three things Rallo reads off a swing, from lib/content's blurb. */
+const READS = [
+  { label: 'Stance', pos: 'left-0 top-[12%]', depth: 30, lift: 60 },
+  { label: 'Contact point', pos: 'right-0 top-[40%]', depth: 40, lift: 72 },
+  { label: 'Follow-through', pos: 'left-[4%] bottom-[16%]', depth: 34, lift: 64 },
+] as const
 
-function WordmarkTile() {
-  return (
-    <div className={`${TILE} bg-surface flex items-center justify-center p-10 lg:col-span-6 lg:row-span-1`}>
-      <span className="font-serif text-[88px] leading-none tracking-tight-display md:text-[120px]">
-        <span className="text-ink">Rallo</span>
-        <span className="text-accent">.</span>
-      </span>
-    </div>
-  )
-}
-
-function IconOutlineTile() {
-  return (
-    <div className={`${TILE} bg-surface flex items-center justify-center p-10 lg:col-span-3`}>
-      <svg viewBox="0 0 100 100" className="h-24 w-24" aria-hidden="true">
-        <circle cx="50" cy="50" r="36" fill="none" stroke="rgb(var(--accent))" strokeWidth="3" />
-        <path d="M 50 14 C 35 32 35 68 50 86" fill="none" stroke="rgb(var(--accent))" strokeWidth="3" />
-        <path d="M 50 14 C 65 32 65 68 50 86" fill="none" stroke="rgb(var(--accent))" strokeWidth="3" />
-      </svg>
-    </div>
-  )
-}
-
-function IconFilledTile() {
-  return (
-    <div className={`${TILE} flex items-center justify-center p-10 lg:col-span-3`} style={{ background: 'linear-gradient(135deg, rgb(var(--accent)) 0%, rgb(var(--blush)) 100%)' }}>
-      <svg viewBox="0 0 100 100" className="h-24 w-24" aria-hidden="true">
-        <circle cx="50" cy="50" r="36" fill="none" stroke="rgb(var(--surface))" strokeWidth="3" />
-        <path d="M 50 14 C 35 32 35 68 50 86" fill="none" stroke="rgb(var(--surface))" strokeWidth="3" />
-        <path d="M 50 14 C 65 32 65 68 50 86" fill="none" stroke="rgb(var(--surface))" strokeWidth="3" />
-      </svg>
-    </div>
-  )
-}
-
-function PhoneTile() {
-  return (
-    <div className={`${TILE} relative bg-butter overflow-hidden lg:col-span-4 lg:row-span-2 min-h-[420px]`}>
-      <div className="pointer-events-none absolute -bottom-5 left-1/2 h-[68%] -translate-x-1/2 rotate-[2deg]">
-        <Image
-          src="/rallo-stats.jpg"
-          alt="Rallo: weekly training load and on-court stats"
-          width={680}
-          height={1478}
-          className="h-full w-auto rounded-[1.6rem] border border-white/50 shadow-[0_20px_36px_rgb(var(--shadow-rgb)/0.22)]"
-        />
-      </div>
-      <p className="relative z-10 px-7 pt-7 font-serif text-[26px] leading-[1.1] text-ink md:text-[28px]">
-        Watches your swing.
-      </p>
-      <p className="relative z-10 px-7 pt-2 text-[13px] text-ink-soft md:text-[14px]">
-        Frame-by-frame.
-      </p>
-    </div>
-  )
-}
-
-function PrincipleTile({ title, body, tone = 'surface-2' }: { title: string; body: string; tone?: 'surface-2' | 'sage' | 'blush' }) {
-  const bg = tone === 'sage' ? 'bg-sage' : tone === 'blush' ? 'bg-blush' : 'bg-surface-2'
-  return (
-    <div className={`${TILE} ${bg} p-7 lg:col-span-4`}>
-      <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-ink-soft">Principle</p>
-      <h4 className="mt-2 font-serif text-2xl leading-tight text-ink md:text-[24px]">{title}</h4>
-      <p className="mt-3 text-[14px] leading-relaxed text-ink-soft">{body}</p>
-    </div>
-  )
-}
-
-function PaletteTile() {
-  const swatches = ['var(--accent)', 'var(--butter)', 'var(--sage)', 'var(--blush)', 'var(--ink)']
-  return (
-    <div className={`${TILE} bg-surface p-7 lg:col-span-4`}>
-      <p className="text-[11px] font-semibold uppercase tracking-eyebrow text-ink-soft">Palette</p>
-      <h4 className="mt-2 font-serif text-2xl leading-tight text-ink">Sun, court, ink.</h4>
-      <div className="mt-5 flex gap-2">
-        {swatches.map((c) => (
-          <span
-            key={c}
-            className="h-10 flex-1 rounded-xl border border-hairline/60"
-            style={{ background: `rgb(${c})` }}
-          />
-        ))}
-      </div>
-    </div>
-  )
-}
+const PRINCIPLES = [
+  {
+    title: 'One thing per session.',
+    body: 'Each practice session centers on one adjustment.',
+  },
+  {
+    title: 'Court-quiet UX.',
+    body: 'Feedback stays short enough to check between points. Then you get back to playing.',
+  },
+  {
+    title: 'It talks like a coach.',
+    body: 'Each cue covers one swing issue and is short enough to use on the next ball.',
+  },
+]
 
 export default function RalloPage() {
   return (
     <ProjectDetail
-      title="Rallo"
-      tagline="An AI tennis coach for iOS that watches your swing and tells you what to fix."
-      tags={[
-        { label: 'iOS', href: '#', external: false },
-        { label: 'AI', href: '#', external: false },
-        { label: 'Personal', href: '#', external: false },
+      projectId="rallo"
+      intro={[
+        'Rallo is in progress. I am building it to read each swing on-device and return one adjustment per practice session.',
+        'I built it because I rarely have a coach or camera operator with me on a weekend court. Film alone still leaves me figuring out what to change.',
+        'It is a solo SwiftUI build. Processing stays on the phone. I am opening the private beta slowly.',
       ]}
-      body={[
-        "I'm building Rallo as a tennis coach in your pocket. Point your phone at the court and it watches your stance, contact point, and follow-through, then tells you what one thing to change next.",
-        "It's the side project I keep coming back to. Tennis is precise enough that small adjustments compound, and recreational players almost never get film, let alone film with feedback. Rallo is what I wish I had on every weekend court.",
-        "Right now: native SwiftUI app, on-device pose estimation, GPT-powered drill recommendations. Slowly opening to a wider beta as the model improves.",
-      ]}
-      showcase={
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-6 md:gap-6 lg:grid-cols-12">
-          <WordmarkTile />
-          <IconOutlineTile />
-          <IconFilledTile />
-          <PhoneTile />
-          <PrincipleTile
-            title="One thing per session."
-            body="Don't list ten flaws. Pick the highest-leverage adjustment and drill it."
-            tone="surface-2"
+      hero={
+        <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-8">
+          <HeroHeading
+            projectId="rallo"
+            tagline="Tennis feedback from an iPhone on the fence."
+            tags={[{ label: 'SwiftUI' }, { label: 'On-device pose' }, { label: 'Solo build' }, { label: 'Private beta' }]}
+            specs={[
+              { k: 'Platform', v: 'iOS' },
+              { k: 'Stack', v: 'SwiftUI · on-device pose' },
+              { k: 'Status', v: 'Building · private beta' },
+            ]}
+            className="lg:col-span-5"
           />
-          <PaletteTile />
-          <PrincipleTile
-            title="Court-quiet UX."
-            body="Glanceable feedback between points. No reading, no fiddling, no menus during play."
-            tone="sage"
-          />
-          <PrincipleTile
-            title="Coach voice, not chat."
-            body="Short. Specific. Encouraging. Not a wall of GPT prose."
-            tone="blush"
-          />
+
+          <div className="lg:col-span-7 max-md:overflow-hidden">
+            <Tilt maxTilt={6} className="relative mx-auto w-full max-w-[460px]">
+              <div className="relative">
+                <div
+                  aria-hidden
+                  className="absolute -inset-6 rounded-[3rem] bg-accent/15 blur-3xl"
+                />
+
+                <FloatLayer depthPx={14} lift={30} className="relative z-10 mx-auto w-[64%]">
+                  <DeviceFrame
+                    src="/rallo-today.jpg"
+                    alt="Rallo home screen: Clay season, with the prompt Every stroke, in focus"
+                    width={680}
+                    height={1478}
+                    sizes="(min-width: 1024px) 300px, 60vw"
+                    priority
+                    overlay={<ScanOverlay />}
+                  />
+                </FloatLayer>
+
+                {READS.map((r) => (
+                  <FloatLayer
+                    key={r.label}
+                    depthPx={r.depth}
+                    lift={r.lift}
+                    className={`absolute z-20 hidden md:block ${r.pos}`}
+                  >
+                    <HeroChip>{r.label}</HeroChip>
+                  </FloatLayer>
+                ))}
+              </div>
+            </Tilt>
+          </div>
         </div>
       }
-    />
+    >
+      {/* The read */}
+      <section className="mt-14 md:mt-20">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
+          <Reveal variant="blur" className="md:col-span-5">
+            <figure className="mx-auto w-full max-w-[280px]">
+              <DeviceFrame
+                src="/rallo-stats.jpg"
+                alt="Rallo stats screen with a weekly training-load bar chart"
+                width={680}
+                height={1478}
+                sizes="(min-width: 768px) 280px, 70vw"
+              />
+              <figcaption className="mt-4 text-center text-body-sm text-ink-soft">
+                A session ends with a short training summary.
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <div className="md:col-span-6 md:col-start-7">
+            <Reveal>
+              <SectionHeading
+                eyebrow="The read"
+                title="The session read."
+                lead="The design keeps swing analysis on the phone. The current app summarizes training after each session."
+              />
+            </Reveal>
+            <Reveal delay={80}>
+              <dl className="mt-8 divide-y divide-hairline border-y border-hairline">
+                {[
+                  ['Training load', 'A weekly view of how much work you put in.'],
+                  ['One-fix lands', 'How often the adjustment shows up.'],
+                  ['On-court days', 'Days you practiced this week.'],
+                ].map(([term, desc]) => (
+                  <div key={term} className="flex items-baseline gap-4 py-3.5">
+                    <dt className="w-36 shrink-0 font-serif text-[17px] tracking-tight-card text-ink">
+                      {term}
+                    </dt>
+                    <dd className="text-body-sm text-ink-soft">{desc}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Principles */}
+      <section className="mt-14 md:mt-20">
+        <Reveal>
+          <SectionHeading
+            eyebrow="How it is built"
+            title="The rules I hold myself to."
+            lead="I check every new feature against these."
+          />
+        </Reveal>
+        <ol className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+          {PRINCIPLES.map((p, i) => (
+            <Reveal key={p.title} delay={i * 70}>
+              <li className="flex h-full flex-col rounded-card border border-hairline bg-surface p-7 shadow-card">
+                <span className="font-serif text-[22px] leading-none text-accent-ink">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="mt-5 font-serif text-[22px] leading-tight tracking-tight-card text-ink">
+                  {p.title}
+                </h3>
+                <p className="mt-3 text-body-sm text-ink-soft">{p.body}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+      </section>
+    </ProjectDetail>
   )
 }

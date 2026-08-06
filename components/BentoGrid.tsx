@@ -14,7 +14,7 @@ type BentoGridProps = {
  */
 export default function BentoGrid({ children, className = '' }: BentoGridProps) {
   return (
-    <div className={`grid grid-cols-1 gap-4 md:grid-cols-6 md:gap-5 ${className}`}>
+    <div className={`grid grid-cols-2 gap-4 md:grid-cols-6 md:gap-5 ${className}`}>
       {children}
     </div>
   )

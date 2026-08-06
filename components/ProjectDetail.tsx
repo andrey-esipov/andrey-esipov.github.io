@@ -1,125 +1,84 @@
 'use client'
 
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { X, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
-
-export type ProjectTag = {
-  label: string
-  href?: string
-  external?: boolean
-}
+import { Reveal } from '@/components/motion/Reveal'
+import { LivePhase } from '@/components/detail/LivePhase'
+import { NextProject } from '@/components/detail/NextProject'
 
 type ProjectDetailProps = {
-  title: string
-  tagline: string
-  tags?: ReadonlyArray<ProjectTag>
-  body: ReadonlyArray<string>
-  showcase?: ReactNode
-}
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.06, delayChildren: 0.05 },
-  },
-}
-const itemVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.2, 0.7, 0.3, 1] } },
+  /** id into PROJECTS — drives the next-project loop. */
+  projectId: string
+  /**
+   * The fully art-directed hero for this page. Each case study composes its own
+   * (via `HeroHeading` plus its own visual) so the three don't share a template.
+   */
+  hero: ReactNode
+  /** Lead paragraphs shown in the intro band. */
+  intro: ReadonlyArray<string>
+  /** Page-specific narrative sections. */
+  children?: ReactNode
 }
 
 /**
- * Detail-page layout — design-language-inspired by nevflynn.com's project
- * pages: dismiss-X at top-center, then a two-column intro (title + tagline +
- * tags on the left, body paragraphs on the right), and a showcase bento
- * grid below. All copy and visuals are original.
+ * Case-study shell shared by /work, /rallo and /droplet.
+ *
+ * It owns only the chrome that must stay identical across the three: a single
+ * back control, a live day-phase read that ties the page to the same clock the
+ * homepage runs on, a tightened intro, and one next-project card that loops the
+ * set. Everything visual, the hero and every section below the intro, is
+ * art-directed per page.
  */
-export function ProjectDetail({ title, tagline, tags, body, showcase }: ProjectDetailProps) {
+export function ProjectDetail({ projectId, hero, intro, children }: ProjectDetailProps) {
   return (
-    <main className="mx-auto w-full max-w-[1200px] px-4 pb-20 pt-6 md:px-8 lg:px-16 xl:px-24">
-      {/* Dismiss */}
-      <div className="flex justify-center">
+    <div className="relative min-h-screen">
+      <header className="mx-auto flex w-full max-w-[1240px] items-center justify-between gap-4 px-5 pt-6 md:px-8 lg:px-12">
         <Link
           href="/"
-          aria-label="Back to home"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-surface text-ink-soft shadow-pill transition-all duration-200 ease-smooth hover:bg-surface-2 hover:text-ink"
+          className="group inline-flex min-h-[44px] items-center gap-2 rounded-full border border-hairline bg-surface py-2 pl-2.5 pr-4 text-body font-medium text-ink shadow-pill transition-all duration-200 ease-smooth hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
         >
-          <X className="h-4 w-4" strokeWidth={2.25} />
+          <ArrowLeft
+            className="h-4 w-4 transition-transform duration-200 ease-smooth group-hover:-translate-x-0.5"
+            strokeWidth={2.25}
+          />
+          Home
         </Link>
-      </div>
+        <LivePhase />
+      </header>
 
-      <motion.section
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="mt-12 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-16"
-      >
-        <motion.div variants={itemVariants} className="flex flex-col">
-          <p className="font-serif text-[28px] font-semibold tracking-tight-display text-ink md:text-[32px]">
-            {title}
-          </p>
-          <h1 className="mt-3 font-serif text-[34px] leading-[1.08] tracking-tight-display text-ink md:text-[44px]">
-            {tagline}
-          </h1>
+      <main className="mx-auto w-full max-w-[1240px] px-5 pt-8 md:px-8 md:pt-10 lg:px-12">
+        {/* Hero — fills the fold, page-composed. */}
+        <section className="flex min-h-[clamp(520px,72vh,760px)] items-center">{hero}</section>
 
-          {tags && tags.length > 0 && (
-            <ul className="mt-7 flex flex-wrap gap-2">
-              {tags.map((tag) =>
-                tag.href ? (
-                  <li key={tag.label}>
-                    <a
-                      href={tag.href}
-                      target={tag.external ? '_blank' : undefined}
-                      rel={tag.external ? 'noopener noreferrer' : undefined}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1.5 text-[13px] font-medium text-ink shadow-pill transition-colors duration-200 hover:bg-surface-2"
-                    >
-                      {tag.label}
-                      <ArrowUpRight className="h-3 w-3" strokeWidth={2.25} />
-                    </a>
-                  </li>
-                ) : (
-                  <li
-                    key={tag.label}
-                    className="inline-flex items-center rounded-full border border-hairline bg-surface px-3 py-1.5 text-[13px] font-medium text-ink-soft"
-                  >
-                    {tag.label}
-                  </li>
-                ),
-              )}
-            </ul>
-          )}
-        </motion.div>
+        {/* Intro — one tight lead, not a wall. */}
+        <section className="mt-6 border-t border-hairline pt-8 md:mt-10 md:pt-10">
+          <div className="grid grid-cols-1 gap-x-12 gap-y-3 md:grid-cols-12">
+            <p className="text-eyebrow uppercase tracking-eyebrow text-ink-soft md:col-span-3">
+              Overview
+            </p>
+            <div className="max-w-[62ch] space-y-4 md:col-span-9">
+              {intro.map((paragraph, i) => (
+                <Reveal key={i} delay={i * 60}>
+                  <p className={i === 0 ? 'text-lede text-ink' : 'text-body text-ink-soft'}>
+                    {paragraph}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
 
-        <motion.div variants={itemVariants} className="space-y-4 text-[15px] leading-relaxed text-ink-soft md:text-base">
-          {body.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </motion.div>
-      </motion.section>
+        {children}
+      </main>
 
-      {showcase && (
-        <motion.section
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="mt-14"
-        >
-          {showcase}
-        </motion.section>
-      )}
-
-      <footer className="mt-16 flex justify-center">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2 text-[13px] font-medium text-ink shadow-pill transition-colors duration-200 hover:bg-surface-2"
-        >
-          <X className="h-3.5 w-3.5" strokeWidth={2.25} />
-          Close
-        </Link>
+      <footer className="mx-auto w-full max-w-[1240px] px-5 pb-20 pt-16 md:px-8 md:pt-20 lg:px-12">
+        <div className="border-t border-hairline pt-10">
+          <Reveal>
+            <NextProject currentId={projectId} />
+          </Reveal>
+        </div>
       </footer>
-    </main>
+    </div>
   )
 }
