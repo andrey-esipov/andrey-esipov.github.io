@@ -9,6 +9,7 @@ import { LiveDot } from './live/LiveDot'
 import { useElementSize } from './live/useElementSize'
 import { mapFilterFor } from './live/mapSkin'
 import { useTheme } from '@/components/ThemeProvider'
+import { useMounted } from '@/components/detail/useMounted'
 import { FOCUS_RING_SURFACE, TILE_INSTRUMENT } from '@/components/ui/interaction'
 
 type StravaActivity = {
@@ -42,10 +43,14 @@ function formatPace(distance_m: number, moving_time_s: number): string {
   return `${min}:${sec.toString().padStart(2, '0')}/mi`
 }
 function formatElevation(m: number): string {
-  return `${Math.round(m * 3.28084).toLocaleString()} ft`
+  return `${Math.round(m * 3.28084).toLocaleString('en-US')} ft`
 }
 function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'America/Chicago',
+  })
 }
 /** Relative recency. `fresh` gates the live dot so we never imply freshness we
  *  don't have: a ride from three weeks ago gets a plain date, not a pulse. */
@@ -76,7 +81,15 @@ const cardClass =
 
 export function StravaCard() {
   const a = latest as StravaActivity
-  const stale = !a?.start_date_local || isStale(a.start_date_local)
+  // Every value below derived from the current time must be gated behind mount.
+  // This is a static export: whatever renders on the server is frozen into the
+  // HTML at build time and served for weeks. `isStale` and `relRide` both read
+  // Date.now(), and they select *structure* (the fallback subtree, the live
+  // dot), so letting them run during prerender guarantees a hydration mismatch
+  // once the build date and the visit date diverge. Assume fresh until mounted,
+  // then let the real clock decide.
+  const mounted = useMounted()
+  const stale = mounted && (!a?.start_date_local || isStale(a.start_date_local))
   const { theme } = useTheme()
 
   // Track the live container size so the map is re-told its pixel dimensions
@@ -122,7 +135,9 @@ export function StravaCard() {
     )
   }
 
-  const rel = relRide(a.start_date_local)
+  const rel = mounted
+    ? relRide(a.start_date_local)
+    : { label: '', fresh: false }
 
   return (
     <div ref={containerRef} className={cardClass} data-category="activity">

@@ -2,10 +2,7 @@ import type { MetadataRoute } from 'next'
 
 const BASE_URL = 'https://andrey-esipov.github.io'
 
-/**
- * Canonical, indexable routes only. The `/v1`, `/v2`, `/v3` layout-comparison
- * routes are intentionally excluded — they are temporary and marked noindex.
- */
+/** Canonical, indexable routes. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const routes = ['', '/work', '/rallo', '/droplet']

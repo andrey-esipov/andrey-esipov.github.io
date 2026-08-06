@@ -8,8 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // Keep the temporary layout-comparison routes out of search results.
-        disallow: ['/v1', '/v2', '/v3'],
       },
     ],
     sitemap: `${BASE_URL}/sitemap.xml`,
