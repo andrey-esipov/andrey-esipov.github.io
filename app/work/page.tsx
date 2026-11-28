@@ -14,7 +14,7 @@ import { Reveal } from '@/components/motion/Reveal'
 export const metadata: Metadata = {
   title: 'OneDrive · Principal PM at Microsoft',
   description:
-    'Principal product manager on the OneDrive Sync team at Microsoft. I work on the engine that keeps files current between a device and the cloud.',
+    'Principal product manager on the OneDrive Sync team at Microsoft. I own the engine that keeps files current between a device and the cloud, and ship production code across my areas, including AI integrations with Windows and COGS and efficiency.',
   openGraph: {
     title: 'OneDrive · Principal PM at Microsoft',
     description:
@@ -35,7 +35,7 @@ const FRAMING = [
   },
   {
     term: 'What I own',
-    body: 'I set product direction for the sync engine and write the specs, and I ship production code across my areas of ownership. Most of the job is getting decisions made across teams before the code ships into Microsoft products, including sync’s AI integrations with Windows.',
+    body: 'I set product direction for the sync engine and write the specs, and I ship production code across my areas of ownership. Most of the job is getting decisions made across teams before the code ships into Microsoft products, including sync’s AI integrations with Windows. It also includes the COGS and efficiency of the service behind the engine, because sync at this scale is a cost problem as much as a product one.',
   },
 ]
 

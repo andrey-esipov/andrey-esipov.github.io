@@ -36,7 +36,7 @@ export const PERSON = {
   /** Longer version for narrative sections. */
   bio: [
     'I am a principal product manager at Microsoft on the OneDrive Sync team. We build the file engine that runs on Windows, macOS, iOS, Android, and the web, keeping documents, photos, and videos moving between local devices and the cloud.',
-    'My work spans product strategy, specs, and the cross-team coordination it takes to ship file experiences inside Windows, Microsoft 365, and a growing surface area of AI-powered products.',
+    'My work spans product strategy, specs, and production code. I own the sync engine end to end, including its AI integrations with Windows and Microsoft 365, and the COGS and efficiency work that keeps a service at this scale affordable to run.',
     'Nights and weekends I build my own things. Rallo is an on-device tennis coach for iPhone. Droplet is a controller that cuts outdoor water use. Both started because I wanted them to exist and nobody had built the version I had in mind.',
   ],
 } as const
@@ -73,9 +73,9 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: 'Work · Microsoft',
     tagline: 'Keeping files current between device and cloud.',
     blurb:
-      'I own product strategy for the OneDrive Sync engine. It keeps files current between local devices and the cloud across five platforms.',
+      'I own the OneDrive sync engine end to end, from product strategy to production code. It keeps files current between local devices and the cloud across five platforms.',
     href: '/work',
-    tags: ['Principal PM', 'Sync engine', 'Cross-platform'],
+    tags: ['Principal PM', 'Sync engine', 'Ships production code', 'AI + Windows', 'COGS & efficiency'],
     tone: 'sky',
     year: 'Now',
   },
