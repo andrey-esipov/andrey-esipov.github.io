@@ -42,7 +42,7 @@ export const PERSON = {
 } as const
 
 export const SOCIALS = [
-  { label: 'LinkedIn', handle: 'andrey-esipov', href: 'https://www.linkedin.com/in/andrey-esipov/' },
+  { label: 'LinkedIn', handle: 'andreyesipov', href: 'https://www.linkedin.com/in/andreyesipov/' },
   { label: 'GitHub',   handle: 'andrey-esipov', href: 'https://github.com/andrey-esipov' },
   { label: 'X',        handle: '@andreyesipov', href: 'https://x.com/andreyesipov' },
   { label: 'Substack', handle: 'hands on',      href: 'https://andreyesipov.substack.com' },
@@ -114,10 +114,10 @@ export type Credential = {
 }
 
 export const CREDENTIALS: ReadonlyArray<Credential> = [
-  { school: 'Stanford',  detail: 'Artificial Intelligence',        year: 'Now',       logo: '/schools/stanford.png', current: true },
-  { school: 'Harvard',   detail: 'Data Science',                   year: '’23',      logo: '/schools/harvard.png' },
+  { school: 'Stanford',  detail: 'Graduate Certificate, AI',       year: 'Now',       logo: '/schools/stanford.png', current: true },
+  { school: 'Harvard',   detail: 'Data Science',                   year: '’17–’20',   logo: '/schools/harvard.png' },
   { school: 'Arizona',   detail: 'Management Information Systems', year: '’12',      logo: '/schools/arizona.png' },
-  { school: 'Tennessee', detail: 'MIS, and an MBA',                year: '’09–’10',   logo: '/schools/utm.png' },
+  { school: 'Tennessee', detail: 'Undergraduate · D1 tennis',      year: '’06–’09',   logo: '/schools/utm.png' },
 ] as const
 
 /** Numbers that make the work legible at a glance. Keep these defensible. */

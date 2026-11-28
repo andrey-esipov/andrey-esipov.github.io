@@ -35,7 +35,7 @@ const FRAMING = [
   },
   {
     term: 'What I own',
-    body: 'I set product direction for the sync engine and write the specs. Most of the job is getting decisions made across teams before the code ships into Microsoft products. That includes AI-powered products.',
+    body: 'I set product direction for the sync engine and write the specs, and I ship production code across my areas of ownership. Most of the job is getting decisions made across teams before the code ships into Microsoft products, including sync’s AI integrations with Windows.',
   },
 ]
 
@@ -45,7 +45,7 @@ export default function WorkPage() {
       projectId="work"
       intro={[
         'I am a principal product manager on OneDrive Sync at Microsoft. The engine keeps files current between the device in your hand and the cloud, on every platform people actually work on.',
-        'I spend most of my time turning messy system behavior into a product decision an engineering team can build. I write the spec and force the tradeoffs before engineering starts.',
+        'I spend most of my time turning messy system behavior into product decisions, and shipping production code across the areas I own. I write the spec, force the tradeoffs, and live with them in the codebase.',
         'A good sync feature is boring once it ships. Getting there means surviving dropped networks and conflicting edits across operating systems.',
       ]}
       hero={
